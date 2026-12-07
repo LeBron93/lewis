@@ -1,5 +1,5 @@
 #!name = 淘宝闪购去广告与界面精简
-#!desc = 基于上游 v19 优化测试版：去掉 9 条网关「非 HTTPS 拦截」逻辑规则（Loon 协议嗅探可能拖慢每次连接），脚本改走 jsDelivr；其余与原版一致。淘宝闪购（饿了么 12.11+）去广告：开屏、弹窗、首页金刚区角标与营销卡、信息流广告店和横幅、搜索热词、「我的」页会员横幅与推荐流、消息页推广。首页顶部按钮、红包助手、悦享会员卡、我的关注 · 常点的店、搜索页推荐榜单，在「我的 → 更多功能 / 全部功能 → 去广告设置」里选。底栏中间是「AI 点外卖」的：开着本模块把淘宝闪购卸载重装一次，就会变回自带的「爆红包」。
+#!desc = 基于上游 v19 优化测试版：图片 CDN 放行 QUIC（网关域名仍拦），脚本走 jsDelivr；其余与原版一致。淘宝闪购（饿了么 12.11+）去广告：开屏、弹窗、首页金刚区角标与营销卡、信息流广告店和横幅、搜索热词、「我的」页会员横幅与推荐流、消息页推广。首页顶部按钮、红包助手、悦享会员卡、我的关注 · 常点的店、搜索页推荐榜单，在「我的 → 更多功能 / 全部功能 → 去广告设置」里选。底栏中间是「AI 点外卖」的：开着本模块把淘宝闪购卸载重装一次，就会变回自带的「爆红包」。
 #!author = Hey-sayiwanna
 #!homepage = https://github.com/Hey-sayiwanna/Surge-Modules
 #!icon = https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TaobaoFlash/icon.png
@@ -10,10 +10,17 @@
 [Rule]
 # 私有长连接与 QUIC：逼核心网关走 HTTPS
 AND,((DOMAIN-SUFFIX,ele.me),(PROTOCOL,QUIC)),REJECT
-AND,((DOMAIN-SUFFIX,elemecdn.com),(PROTOCOL,QUIC)),REJECT
 AND,((DOMAIN-SUFFIX,taobao.com),(PROTOCOL,QUIC)),REJECT
-AND,((DOMAIN-SUFFIX,alicdn.com),(PROTOCOL,QUIC)),REJECT
-AND,((DOMAIN-SUFFIX,aliyuncs.com),(PROTOCOL,QUIC)),REJECT
+AND,((DOMAIN,waimai-guide.ele.me),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT
+AND,((DOMAIN,mtop.ele.me),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT
+AND,((DOMAIN,shopping.ele.me),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT
+AND,((DOMAIN,alsc-buy2.ele.me),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT
+AND,((DOMAIN,trade.ele.me),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT
+AND,((DOMAIN,rsc-api.ele.me),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT
+AND,((DOMAIN,alsc-config.ele.me),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT
+AND,((DOMAIN,guide-acs.m.taobao.com),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT
+AND,((DOMAIN,acs.m.taobao.com),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT
+AND,((DOMAIN,openacs.m.taobao.com),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT
 # 阿里 HTTPDNS（AMDC）、广告图 CDN、监控埋点
 DOMAIN,o2oad.elemecdn.com,REJECT
 DOMAIN,amdc.m.ele.me,REJECT
