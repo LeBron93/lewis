@@ -1,29 +1,19 @@
 #!name = 淘宝闪购去广告与界面精简
-#!desc = 淘宝闪购（饿了么 12.11+）去广告，基于 Hey-sayiwanna TaobaoFlashPure v19 Loon 版优化：新增 [Host] 系统 DNS；图片 CDN（elemecdn）退出 MITM、去掉开屏图/视频拦截重写（开屏已由 bootup 接口本地秒回掐掉）；净化脚本改走 jsDelivr CDN；图片 CDN 放行 QUIC（拦 QUIC 会让 App 等握手超时再回落 HTTPS，每次刷新都卡）；阿里 HTTPDNS 拦截保留（放行后 App 直连 IP 绕过净化，已实测）。其余规则与脚本与上游 v19 一致。底栏中间是「AI 点外卖」的：开着本插件把淘宝闪购卸载重装一次，就会变回自带的「爆红包」。
+#!desc = Surge 模块 TaobaoFlashPure v19 的 Loon 插件版。淘宝闪购（饿了么 12.11+）去广告：开屏、弹窗、首页金刚区角标与营销卡、信息流广告店和横幅、搜索热词、「我的」页会员横幅与推荐流、消息页推广。首页顶部按钮、红包助手、悦享会员卡、我的关注 · 常点的店、搜索页推荐榜单，在「我的 → 更多功能 / 全部功能 → 去广告设置」里选。底栏中间是「AI 点外卖」的：开着本模块把淘宝闪购卸载重装一次，就会变回自带的「爆红包」。
 #!author = Hey-sayiwanna
 #!homepage = https://github.com/Hey-sayiwanna/Surge-Modules
 #!icon = https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TaobaoFlash/icon.png
 #!system = iOS,iPadOS
-#!date = 2026-12-08
+#!date = 2026-12-07
 #!tag = 去广告
-
-[Host]
-# 阿里系域名走系统 DNS：避免 Loon 侧 DNS 解析慢/选到远端 CDN 节点导致打开加载慢（同腾讯体育插件 v16 的修法）
-ele.me = server:system
-*.ele.me = server:system
-elemecdn.com = server:system
-*.elemecdn.com = server:system
-taobao.com = server:system
-*.taobao.com = server:system
-alicdn.com = server:system
-*.alicdn.com = server:system
-aliyuncs.com = server:system
-*.aliyuncs.com = server:system
 
 [Rule]
 # 私有长连接与 QUIC：逼核心网关走 HTTPS
 AND,((DOMAIN-SUFFIX,ele.me),(PROTOCOL,QUIC)),REJECT
+AND,((DOMAIN-SUFFIX,elemecdn.com),(PROTOCOL,QUIC)),REJECT
 AND,((DOMAIN-SUFFIX,taobao.com),(PROTOCOL,QUIC)),REJECT
+AND,((DOMAIN-SUFFIX,alicdn.com),(PROTOCOL,QUIC)),REJECT
+AND,((DOMAIN-SUFFIX,aliyuncs.com),(PROTOCOL,QUIC)),REJECT
 AND,((DOMAIN,waimai-guide.ele.me),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT
 AND,((DOMAIN,mtop.ele.me),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT
 AND,((DOMAIN,shopping.ele.me),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT
@@ -72,24 +62,30 @@ DOMAIN-SUFFIX,alipayobjects.com,DIRECT
 # 配置下发每次拿完整内容（不让服务器回 304），脚本才能净化
 ^https?:\/\/alsc-config\.ele\.me\/api\/config\/app\/route header-del if-none-match If-None-Match
 ^https?:\/\/ele-jarvis\.oss-cn-shanghai\.aliyuncs\.com\/jarvis-config\/client\/eleme\/expired-exp-config\.json header-del if-none-match If-None-Match if-modified-since If-Modified-Since
-# 无内容的本地应答（弹窗模板回空 JSON）
+# 开屏图与开屏视频
+^https?:\/\/elemecdn\.com\/.+\/sitemap reject
+^https?:\/\/fuss10\.elemecdn\.com\/.+\/w\/(?:640|750|1080|1125|1170|1179|1206|1290)\/h\/\d{3,4} reject
+^https?:\/\/(?:nr-op|cube)\.elemecdn\.com\/[\w\/-]+\.(?:jpeg|jpg|png)\?x-oss-process=image\/resize,m_fill,w_(?:1\d{3}|6\d{2}|750),h_(?:1[2-9]\d{2}|2\d{3}|8\d{2})(?:\/|\/format,webp\/|$) reject
+^https?:\/\/cube\.elemecdn\.com\/\w\/\w{2}\/\w+mp4\.mp4\? reject
+# 无内容的本地应答（开屏视频回空图、弹窗模板回空 JSON）
+^https?:\/\/fuss10\.elemecdn\.com\/.+?\.mp4(?:\?|$) reject-img
 ^https?:\/\/poplayer\.template\.alibaba\.com\/.+\.json(?:\?|$) reject-dict
 ^https?:\/\/(?:[\w-]+\.)?app-monitor\.ele\.me\/ reject-dict
 
 [Script]
 # 一、「我的 → 全部功能 → 去广告设置」本地设置页
-http-request ^https?:\/\/shopping\.ele\.me\/tbpure\/ script-path=https://cdn.jsdelivr.net/gh/Hey-sayiwanna/Surge-Modules@main/TaobaoFlash/TaobaoFlashPure.v19.js, requires-body=false, timeout=10, tag=淘宝闪购去广告设置
+http-request ^https?:\/\/shopping\.ele\.me\/tbpure\/ script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TaobaoFlash/TaobaoFlashPure.v19.js, requires-body=false, timeout=10, tag=淘宝闪购去广告设置
 # 二、开屏、弹窗、二楼、底栏动效、广告上报：请求阶段本地 0ms 秒回（内容与 Surge 版 Map Local 一致）
-http-request ^https?:\/\/(?:[\w-]+\.)?ele\.me\/gw\/mtop\.alsc\.eleme\.bootup\.screen\.data\.get\/ script-path=https://cdn.jsdelivr.net/gh/Hey-sayiwanna/Surge-Modules@main/TaobaoFlash/TaobaoFlashPure.v19.js, requires-body=false, timeout=8, tag=淘宝闪购本地秒回3
-http-request ^https?:\/\/(?:[\w-]+\.)?ele\.me\/gw\/mtop\.alsc\.eleme\.trigger\.respond(?:\.v\d+)?\/ script-path=https://cdn.jsdelivr.net/gh/Hey-sayiwanna/Surge-Modules@main/TaobaoFlash/TaobaoFlashPure.v19.js, requires-body=false, timeout=8, tag=淘宝闪购本地秒回4
-http-request ^https?:\/\/(?:[\w-]+\.)?ele\.me\/gw\/mtop\.alsc\.eleme\.trigger\.opportunity\.query\/ script-path=https://cdn.jsdelivr.net/gh/Hey-sayiwanna/Surge-Modules@main/TaobaoFlash/TaobaoFlashPure.v19.js, requires-body=false, timeout=8, tag=淘宝闪购本地秒回5
-http-request ^https?:\/\/(?:[\w-]+\.)?ele\.me\/gw\/mtop\.alsc\.card\.carddatarecallfacade\/.+?%22bizSource%22%3A%22app_popup%22 script-path=https://cdn.jsdelivr.net/gh/Hey-sayiwanna/Surge-Modules@main/TaobaoFlash/TaobaoFlashPure.v19.js, requires-body=false, timeout=8, tag=淘宝闪购本地秒回6
-http-request ^https?:\/\/(?:[\w-]+\.)?ele\.me\/gw\/mtop\.alsc\.eleme\.(?:secondfloor|cart\.feeds)\/ script-path=https://cdn.jsdelivr.net/gh/Hey-sayiwanna/Surge-Modules@main/TaobaoFlash/TaobaoFlashPure.v19.js, requires-body=false, timeout=8, tag=淘宝闪购本地秒回7
-http-request ^https?:\/\/(?:[\w-]+\.)?ele\.me\/gw\/mtop\.alsc\.eleme\.bottomtab\/ script-path=https://cdn.jsdelivr.net/gh/Hey-sayiwanna/Surge-Modules@main/TaobaoFlash/TaobaoFlashPure.v19.js, requires-body=false, timeout=8, tag=淘宝闪购本地秒回8
-http-request ^https?:\/\/(?:[\w-]+\.)?ele\.me\/gw\/mtop\.(?:o2o\.ad(?:\.(?:exposure|click)\.get)?|life\.ad\.click\.get|alsc\.kbtcdp\.ele\.(?:feedback|batchfeedback)|alsc\.notify\.marketbanneruserfeedback|alsc\.playgame\.widget\.token\.query|alsc\.eleme\.miniapp\.popup|eleme\.bulletin|taobao\.upp\.service\.gateway)\/ script-path=https://cdn.jsdelivr.net/gh/Hey-sayiwanna/Surge-Modules@main/TaobaoFlash/TaobaoFlashPure.v19.js, requires-body=false, timeout=8, tag=淘宝闪购本地秒回9
-http-request ^https?:\/\/(?:acs|guide-acs)\.m\.taobao\.com\/gw\/mtop\.(?:o2o\.ad\.gateway\.get|alibaba\.advertisementservice\.getadv|etao\.noah\.query\/.*tao_splash|fliggy\.crm\.screen\.(?:allresource|predict)|alimama\.etao\.config\.query\/.+?etao_advertise|film\.mtopadvertiseapi\.queryadvertise|taobao\.(?:wireless\.home\.splash|cloudvideo\.video\.query)) script-path=https://cdn.jsdelivr.net/gh/Hey-sayiwanna/Surge-Modules@main/TaobaoFlash/TaobaoFlashPure.v19.js, requires-body=false, timeout=8, tag=淘宝闪购本地秒回10
+http-request ^https?:\/\/(?:[\w-]+\.)?ele\.me\/gw\/mtop\.alsc\.eleme\.bootup\.screen\.data\.get\/ script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TaobaoFlash/TaobaoFlashPure.v19.js, requires-body=false, timeout=8, tag=淘宝闪购本地秒回3
+http-request ^https?:\/\/(?:[\w-]+\.)?ele\.me\/gw\/mtop\.alsc\.eleme\.trigger\.respond(?:\.v\d+)?\/ script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TaobaoFlash/TaobaoFlashPure.v19.js, requires-body=false, timeout=8, tag=淘宝闪购本地秒回4
+http-request ^https?:\/\/(?:[\w-]+\.)?ele\.me\/gw\/mtop\.alsc\.eleme\.trigger\.opportunity\.query\/ script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TaobaoFlash/TaobaoFlashPure.v19.js, requires-body=false, timeout=8, tag=淘宝闪购本地秒回5
+http-request ^https?:\/\/(?:[\w-]+\.)?ele\.me\/gw\/mtop\.alsc\.card\.carddatarecallfacade\/.+?%22bizSource%22%3A%22app_popup%22 script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TaobaoFlash/TaobaoFlashPure.v19.js, requires-body=false, timeout=8, tag=淘宝闪购本地秒回6
+http-request ^https?:\/\/(?:[\w-]+\.)?ele\.me\/gw\/mtop\.alsc\.eleme\.(?:secondfloor|cart\.feeds)\/ script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TaobaoFlash/TaobaoFlashPure.v19.js, requires-body=false, timeout=8, tag=淘宝闪购本地秒回7
+http-request ^https?:\/\/(?:[\w-]+\.)?ele\.me\/gw\/mtop\.alsc\.eleme\.bottomtab\/ script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TaobaoFlash/TaobaoFlashPure.v19.js, requires-body=false, timeout=8, tag=淘宝闪购本地秒回8
+http-request ^https?:\/\/(?:[\w-]+\.)?ele\.me\/gw\/mtop\.(?:o2o\.ad(?:\.(?:exposure|click)\.get)?|life\.ad\.click\.get|alsc\.kbtcdp\.ele\.(?:feedback|batchfeedback)|alsc\.notify\.marketbanneruserfeedback|alsc\.playgame\.widget\.token\.query|alsc\.eleme\.miniapp\.popup|eleme\.bulletin|taobao\.upp\.service\.gateway)\/ script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TaobaoFlash/TaobaoFlashPure.v19.js, requires-body=false, timeout=8, tag=淘宝闪购本地秒回9
+http-request ^https?:\/\/(?:acs|guide-acs)\.m\.taobao\.com\/gw\/mtop\.(?:o2o\.ad\.gateway\.get|alibaba\.advertisementservice\.getadv|etao\.noah\.query\/.*tao_splash|fliggy\.crm\.screen\.(?:allresource|predict)|alimama\.etao\.config\.query\/.+?etao_advertise|film\.mtopadvertiseapi\.queryadvertise|taobao\.(?:wireless\.home\.splash|cloudvideo\.video\.query)) script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TaobaoFlash/TaobaoFlashPure.v19.js, requires-body=false, timeout=8, tag=淘宝闪购本地秒回10
 # 三、首页、我的、消息、配置等核心接口净化
-http-response ^https?:\/\/(?:alsc-config\.ele\.me\/api\/config\/app\/route|ele-jarvis\.oss-cn-shanghai\.aliyuncs\.com\/jarvis-config\/client\/eleme\/expired-exp-config\.json|(?:[\w-]+\.)?ele\.me\/gw\/mtop\.(?:alsc\.(?:eleme\.miniapp\.(?:collection\.)?homepagev\d+(?:\.static|\.meishi)?|personal\.(?:queryminecenter(?:feeds)?|collectminecenterfeeds)|homepage\.kingkong\.querykingkongs|waimai\.(?:victoria|jarvis)\.abtest\.app\.query|upp\.tbet\.send|notify\.(?:querymisthomecenterbyuserid|msgcenter(?:first|second)pageinfo))|hasee\.pizzaservice\.getresourcesdata|ele\.rights\.(?:page|component)\.recall|relationrecommend\.elemetinyapprecommend\.recommend))(?:\/|\?|$) script-path=https://cdn.jsdelivr.net/gh/Hey-sayiwanna/Surge-Modules@main/TaobaoFlash/TaobaoFlashPure.v19.js, requires-body=true, timeout=10, tag=淘宝闪购核心净化
+http-response ^https?:\/\/(?:alsc-config\.ele\.me\/api\/config\/app\/route|ele-jarvis\.oss-cn-shanghai\.aliyuncs\.com\/jarvis-config\/client\/eleme\/expired-exp-config\.json|(?:[\w-]+\.)?ele\.me\/gw\/mtop\.(?:alsc\.(?:eleme\.miniapp\.(?:collection\.)?homepagev\d+(?:\.static|\.meishi)?|personal\.(?:queryminecenter(?:feeds)?|collectminecenterfeeds)|homepage\.kingkong\.querykingkongs|waimai\.(?:victoria|jarvis)\.abtest\.app\.query|upp\.tbet\.send|notify\.(?:querymisthomecenterbyuserid|msgcenter(?:first|second)pageinfo))|hasee\.pizzaservice\.getresourcesdata|ele\.rights\.(?:page|component)\.recall|relationrecommend\.elemetinyapprecommend\.recommend))(?:\/|\?|$) script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TaobaoFlash/TaobaoFlashPure.v19.js, requires-body=true, timeout=10, tag=淘宝闪购核心净化
 
 [Mitm]
-hostname = waimai-guide.ele.me, mtop.ele.me, shopping.ele.me, alsc-buy2.ele.me, trade.ele.me, rsc-api.ele.me, alsc-config.ele.me, ele-jarvis.oss-cn-shanghai.aliyuncs.com, acs.m.taobao.com, guide-acs.m.taobao.com, poplayer.template.alibaba.com, app-monitor.ele.me, *.app-monitor.ele.me
+hostname = waimai-guide.ele.me, mtop.ele.me, shopping.ele.me, alsc-buy2.ele.me, trade.ele.me, rsc-api.ele.me, alsc-config.ele.me, ele-jarvis.oss-cn-shanghai.aliyuncs.com, cube.elemecdn.com, fuss10.elemecdn.com, nr-op.elemecdn.com, elemecdn.com, acs.m.taobao.com, guide-acs.m.taobao.com, poplayer.template.alibaba.com, app-monitor.ele.me, *.app-monitor.ele.me
