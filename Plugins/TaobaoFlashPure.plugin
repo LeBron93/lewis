@@ -1,5 +1,5 @@
 #!name = 淘宝闪购去广告与界面精简
-#!desc = 淘宝闪购（饿了么 12.11+）去广告，基于 Hey-sayiwanna TaobaoFlashPure v19 Loon 版优化：新增 [Host] 系统 DNS；图片 CDN（elemecdn）退出 MITM、去掉开屏图/视频拦截重写（开屏已由 bootup 接口本地秒回掐掉）；净化脚本改走 jsDelivr CDN（原 raw.githubusercontent 拉取慢会拖住首页接口）。其余规则与脚本与上游 v19 一致。底栏中间是「AI 点外卖」的：开着本插件把淘宝闪购卸载重装一次，就会变回自带的「爆红包」。
+#!desc = 淘宝闪购（饿了么 12.11+）去广告，基于 Hey-sayiwanna TaobaoFlashPure v19 Loon 版优化：新增 [Host] 系统 DNS；图片 CDN（elemecdn）退出 MITM、去掉开屏图/视频拦截重写（开屏已由 bootup 接口本地秒回掐掉）；净化脚本改走 jsDelivr CDN；图片 CDN 放行 QUIC（拦 QUIC 会让 App 等握手超时再回落 HTTPS，每次刷新都卡）；放行阿里 HTTPDNS（拦掉后 SDK 反复重试拖慢启动）。其余规则与脚本与上游 v19 一致。底栏中间是「AI 点外卖」的：开着本插件把淘宝闪购卸载重装一次，就会变回自带的「爆红包」。
 #!author = Hey-sayiwanna
 #!homepage = https://github.com/Hey-sayiwanna/Surge-Modules
 #!icon = https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TaobaoFlash/icon.png
@@ -23,10 +23,7 @@ aliyuncs.com = server:system
 [Rule]
 # 私有长连接与 QUIC：逼核心网关走 HTTPS
 AND,((DOMAIN-SUFFIX,ele.me),(PROTOCOL,QUIC)),REJECT
-AND,((DOMAIN-SUFFIX,elemecdn.com),(PROTOCOL,QUIC)),REJECT
 AND,((DOMAIN-SUFFIX,taobao.com),(PROTOCOL,QUIC)),REJECT
-AND,((DOMAIN-SUFFIX,alicdn.com),(PROTOCOL,QUIC)),REJECT
-AND,((DOMAIN-SUFFIX,aliyuncs.com),(PROTOCOL,QUIC)),REJECT
 AND,((DOMAIN,waimai-guide.ele.me),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT
 AND,((DOMAIN,mtop.ele.me),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT
 AND,((DOMAIN,shopping.ele.me),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT
@@ -39,10 +36,6 @@ AND,((DOMAIN,acs.m.taobao.com),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT
 AND,((DOMAIN,openacs.m.taobao.com),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT
 # 阿里 HTTPDNS（AMDC）、广告图 CDN、监控埋点
 DOMAIN,o2oad.elemecdn.com,REJECT
-DOMAIN,amdc.m.ele.me,REJECT
-DOMAIN,amdc.m.taobao.com,REJECT
-DOMAIN,amdc.alibabachengdun.com,REJECT
-DOMAIN,httpdns.alicdn.com,REJECT
 DOMAIN,ossgw.alicdn.com,REJECT
 DOMAIN,ems.youku.com,REJECT
 DOMAIN,hudong.alicdn.com,REJECT
