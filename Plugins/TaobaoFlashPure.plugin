@@ -1,5 +1,5 @@
 #!name = 淘宝闪购去广告与界面精简
-#!desc = 基于上游 v19 优化测试版：图片 CDN 放行 QUIC 且退出 MITM（首页图片不再逐张解密），阿里系域名走系统 DNS，脚本走 jsDelivr；网关拦截与净化规则全保留；埋点/监控与广告域名不再拦截（SDK 重试拖慢刷新，广告内容由净化脚本过滤）；脚本超时缩短（请求3秒/响应5秒），避免单个接口挂住拖满10秒）；去掉配置接口强制全量下载与弹窗模板拦截。淘宝闪购（饿了么 12.11+）去广告：开屏、弹窗、首页金刚区角标与营销卡、信息流广告店和横幅、搜索热词、「我的」页会员横幅与推荐流、消息页推广。首页顶部按钮、红包助手、悦享会员卡、我的关注 · 常点的店、搜索页推荐榜单，在「我的 → 更多功能 / 全部功能 → 去广告设置」里选。底栏中间是「AI 点外卖」的：开着本模块把淘宝闪购卸载重装一次，就会变回自带的「爆红包」。
+#!desc = 基于上游 v19 优化测试版：图片 CDN 放行 QUIC 且退出 MITM（首页图片不再逐张解密），阿里系域名走系统 DNS，脚本走 jsDelivr；网关拦截与净化规则全保留；埋点/监控与广告域名不再拦截（SDK 重试拖慢刷新，广告内容由净化脚本过滤）；脚本超时缩短（请求3秒/响应5秒），避免单个接口挂住拖满10秒）；去掉配置接口强制全量下载与弹窗模板拦截；去掉强制 DIRECT 直连规则，路由交回用户自己的分流。淘宝闪购（饿了么 12.11+）去广告：开屏、弹窗、首页金刚区角标与营销卡、信息流广告店和横幅、搜索热词、「我的」页会员横幅与推荐流、消息页推广。首页顶部按钮、红包助手、悦享会员卡、我的关注 · 常点的店、搜索页推荐榜单，在「我的 → 更多功能 / 全部功能 → 去广告设置」里选。底栏中间是「AI 点外卖」的：开着本模块把淘宝闪购卸载重装一次，就会变回自带的「爆红包」。
 #!author = Hey-sayiwanna
 #!homepage = https://github.com/Hey-sayiwanna/Surge-Modules
 #!icon = https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TaobaoFlash/icon.png
@@ -39,15 +39,6 @@ DOMAIN,amdc.m.taobao.com,REJECT
 DOMAIN,amdc.alibabachengdun.com,REJECT
 DOMAIN,httpdns.alicdn.com,REJECT
 # 业务与风控域名直连
-DOMAIN-SUFFIX,ele.me,DIRECT
-DOMAIN-SUFFIX,elemecdn.com,DIRECT
-DOMAIN-SUFFIX,taobao.com,DIRECT
-DOMAIN-SUFFIX,alicdn.com,DIRECT
-DOMAIN-SUFFIX,aliyuncs.com,DIRECT
-DOMAIN-SUFFIX,aliapp.org,DIRECT
-DOMAIN-SUFFIX,alibabachengdun.com,DIRECT
-DOMAIN-SUFFIX,alipay.com,DIRECT
-DOMAIN-SUFFIX,alipayobjects.com,DIRECT
 
 [Rewrite]
 # 配置下发每次拿完整内容（不让服务器回 304），脚本才能净化
