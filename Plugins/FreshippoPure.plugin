@@ -1,0 +1,18 @@
+#!name=盒马 · 广告与页面精简
+#!desc=Surge 模块 freshippo-adblock-lite 0.1.0 的 Loon 插件版：JQ 场景白名单改写为 JS 脚本（首页只留三行金刚位、推荐流只留商品流、我的页面只留核心入口、底栏只留首页/分类/购物车/我的），Map Local 改为 reject-dict 秒回空对象。场景白名单策略，若部分活动或搜索卡片未显示请停用。
+#!author=Berlin
+#!homepage=https://github.com/LeBron93/lewis
+
+[Script]
+http-response ^https://acs-m\.freshippo\.com/gw/(mtop\.wdk\.render\.(queryindexpage|querytabfeedstream|querychannelpage|querysinglepage|querymypage)|mtop\.wdk\.lbs\.location\.shopdecideapi\.(decideformain|decidebygeocode))/ script-path=https://cdn.jsdelivr.net/gh/LeBron93/lewis@main/Scripts/FreshippoPure.js, requires-body=true, timeout=5, tag=盒马页面精简
+
+[Rewrite]
+^https://acs-m\.freshippo\.com/gw/mtop\.wdk\.sg\.queryinnerpage/ reject-dict
+^https://acs-m\.freshippo\.com/gw/mtop\.wdk\.lbs\.address\.getshopinfolist/ reject-dict
+^https://acs-m\.freshippo\.com/gw/mtop\.wdk\.render\.querysearchpage/ reject-dict
+^https://acs-m\.freshippo\.com/gw/mtop\.wdk\.sg\.querysinglescene/ reject-dict
+^https://acs-m\.freshippo\.com/gw/mtop\.wdk\.melon\.collocation/ reject-dict
+^https://acs-m\.freshippo\.com/gw/mtop\.wdk\.fc\.recommend\.feedscommondservice/ reject-dict
+
+[MITM]
+hostname = acs-m.freshippo.com
