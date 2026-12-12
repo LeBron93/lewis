@@ -131,9 +131,7 @@ const Play_Source = [
             $copy: playUrl
         })
     } else {
-        $.msg($.name, Movie_Info.title, message, {
-            $open: playUrl || Movie_Info.url
-        })
+        $.msg($.name, Movie_Info.title, message + (playUrl ? '\n播放链接: ' + playUrl : ''))
     }
 })()
     .catch((e) => {
