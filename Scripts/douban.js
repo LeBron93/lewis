@@ -131,7 +131,12 @@ const Play_Source = [
             $copy: playUrl
         })
     } else {
-        $.msg($.name, Movie_Info.title, message + (playUrl ? '\n播放链接: ' + playUrl : ''))
+        const notifyBody = message + (playUrl ? '\n播放链接: ' + playUrl : '')
+        if (typeof $notification !== 'undefined') {
+            $notification.post($.name, Movie_Info.title, notifyBody)
+        } else {
+            $.msg($.name, Movie_Info.title, notifyBody)
+        }
     }
 })()
     .catch((e) => {
