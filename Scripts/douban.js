@@ -132,7 +132,6 @@ const Play_Source = [
         })
     } else {
         $.msg($.name, Movie_Info.title, message, {
-            $media: Movie_Info.poster,
             $open: playUrl || Movie_Info.url
         })
     }
