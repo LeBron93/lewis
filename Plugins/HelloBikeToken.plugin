@@ -1,0 +1,9 @@
+#!name=哈啰 token 获取
+#!desc=打开哈啰 App 或微信/支付宝哈啰小程序，自动抓取请求头 token 并通知（长按通知复制），token 变化时才通知。抓到后可关闭本插件。
+#!author=Berlin
+
+[Script]
+http-request ^https://api\.hellobike\.com/api script-path=https://raw.githubusercontent.com/LeBron93/lewis/main/Scripts/hellobike-token.js, timeout=10, tag=哈啰token获取
+
+[Mitm]
+hostname = api.hellobike.com
