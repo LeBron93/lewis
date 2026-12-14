@@ -377,6 +377,11 @@ IP-CIDR, 115.236.121.195/32, REJECT, no-resolve
 # >>>>>>>>>>>>>>> ✅ X ✅ <<<<<<<<<<<<<<
 
 
+# > 闲鱼
+# hostname = acs.m.goofish.com, g-acs.m.goofish.com
+AND,((URL-REGEX,"^http:\/\/.+\/amdc\/mobileDispatch"),(USER-AGENT,"%E9%97%B2%E9%B1%BC*")),REJECT
+DOMAIN-KEYWORD,iyes.youku.com,REJECT
+
 # >>>>>>>>>>>>>>> ✅ Y ✅ <<<<<<<<<<<<<<
 # > 云快充
 # hostname = gw3.ykccn.com
@@ -384,12 +389,31 @@ IP-CIDR, 115.236.121.195/32, REJECT, no-resolve
 DOMAIN, et.ykccn.com, REJECT
 
 # >>>>>>>>>>>>>>> ✅ Z ✅ <<<<<<<<<<<<<<
+# > 知乎
+# hostname = api.zhihu.com, www.zhihu.com, appcloud2.zhihu.com, m-cloud.zhihu.com, zhuanlan.zhihu.com, link.zhihu.com
+USER-AGENT,AVOS*, REJECT
+DOMAIN, appcloud.zhihu.com, REJECT
+DOMAIN, appcloud2.in.zhihu.com, REJECT
+DOMAIN, mqtt.zhihu.com, REJECT
+DOMAIN, sugar.zhihu.com, REJECT
+DOMAIN, crash2.zhihu.com, REJECT
+DOMAIN, zxid-m.mobileservice.cn, REJECT
+IP-CIDR, 118.89.204.198/32, REJECT, no-resolve
+IP-CIDR, 103.41.167.237/32, REJECT, no-resolve
+IP-CIDR6, 2402:4e00:1200:ed00:0:9089:6dac:96b6/128, REJECT, no-resolve
+
 [Rewrite]
 
 
 
 # >>>>>>>>>>>>>>> ✅ 0 ✅ <<<<<<<<<<<<<<
 # >>>>>>>>>>>>>>> ✅ 1 ✅ <<<<<<<<<<<<<<
+# > 12123
+# hostname = gab.122.gov.cn
+#^https?:\/\/gab\.122\.gov\.cn\/eapp\/m\/sysquery reject
+request if ${url} ~= /^https?:\/\/gab\.122\.gov\.cn\/eapp\/m\/sysquery\/adver$/i then reject(404)
+
+
 # >>>>>>>>>>>>>>> ✅ 2 ✅ <<<<<<<<<<<<<<
 # > 21经济网
 # hostname = api.21jingji.com
@@ -437,6 +461,33 @@ request if ${url} ~= /^https?:\/\/app\.58\.com\/api\/log\//i then reject(404)
 # > 500
 # hostname = evs.500.com
 request if ${url} ~= /^https?:\/\/evs\.500\.com\/esinfo\/loading\/loading/i then reject(404)
+
+# > 前程无忧 51Job
+# hostname = appapi.51job*.com, cupid.51job*.comhostname = img01.51jobcdn.com, cupid.51job*.com
+request if ${url} ~= /^https?:\/\/appapi\.51job(app)?\.com\/api\/market\/(adtrace|get_launch|get_prompt)/i then reject(404)
+request if ${url} ~= /^https?:\/\/cupid\.51job(app)?\.com\/open\/index\/recommend-infos/i then reject(404)
+
+
+
+
+
+# 去广告 (需卸载App重装) img01.51jobcdn.com
+request if ${url} ~= /^https:\/\/img01\.51jobcdn\.com\/im\/mkt\/(?:tg\/((19|20)\d{2})banner\/(?!jcgz2\/)|\d{4}\/bd\/\d{4}\/).*\.jpg/i then reject(404)
+# 屏蔽更新
+request if ${url} ~= /^https?:\/\/appapi\.51job(app)?\.com\/api\/util\/get_version/i then reject_dict(200)
+request if ${url} ~= /^https?:\/\/cupid\.51job(app)?\.com\/open\/noauth\/index\/last-version/i then reject_dict(200)
+# 开屏及营销广告
+request if ${url} ~= /^https?:\/\/appapi\.51job(app)?\.com\/api\/market\/(?>adtrace|get_launch|get_prompt)/i then reject(404)
+# 顶部弹窗
+request if ${url} ~= /^https?:\/\/cupid\.51job(app)?\.com\/open\/guide\/home-page-top/i then reject(404)
+# 首页右上角浮窗及右边浮标
+request if ${url} ~= /^https?:\/\/cupid\.51job(app)?\.com\/open\/user-task\/user\/task\/init/i then reject(404)
+# 底栏中央活动标
+request if ${url} ~= /^https?:\/\/cupid\.51job(app)?\.com\/open\/index\/notice-infos/i then reject_dict(200)
+# 弹窗广告
+request if ${url} ~= /^https?:\/\/cupid\.51job(app)?\.com\/launch-hub\/open\/noauth\/popUp/i then reject(404)
+# 推荐流信息广告
+request if ${url} ~= /^https?:\/\/cupid\.51job(app)?\.com\/open\/index\/recommend-infos/i then reject(404)
 
 # >>>>>>>>>>>>>>> ✅ 6 ✅ <<<<<<<<<<<<<<
 
@@ -593,6 +644,26 @@ request if ${url} ~= /^https?:\/\/mime\.baidu\.com\/sapi\/v1\/circle\/joinedlist
 request if ${url} ~= /^https?:\/\/mime\.baidu\.com\/commer\/pocket_api\/enterprise_list/i then reject_dict(200)
 request if ${url} ~= /^https?:\/\/mbd\.baidu\.com\/ccs\/v1\/start\/confsync\?appname=baidu_input/i then reject_dict(200)
 
+# > 百度网盘
+# hostname = pan.baidu.com, ndstatic.cdn.bcebos.com, staticsns.cdn.bcebos.com, issuecdn.baidupcs.com, update.pan.baidu.com, fc-video.cdn.bcebos.com, rp.hpplay.cn
+request if ${url} ~= /^https?:\/\/pan\.baidu\.com\/rest\/\d\.\d\/pcs\/adx/i then reject(404)
+request if ${url} ~= /^https?:\/\/pan\.baidu\.com\/rest\/2\.0\/pcs\/ad/i then reject(404)
+request if ${url} ~= /^https?:\/\/pan\.baidu\.com\/act\/v\d\/(bchannel|welfare)\/list/i then reject(404)
+request if ${url} ~= /^https?:\/\/pan\.baidu\.com\/act\/api\/activityentry/i then reject(404)
+request if ${url} ~= /^https?:\/\/pan\.baidu\.com\/pmall\/order\/privilege\/info/i then reject(404)
+request if ${url} ~= /^https?:\/\/pan\.baidu\.com\/rest\/.+\/pcs\/adx/i then reject(404)
+request if ${url} ~= /^https?:\/\/pan\.baidu\.com\/api\/useractivity\/activity/i then reject(404)
+request if ${url} ~= /^https?:\/\/pan\.baidu\.com\/act\/.+\/bchannel\/list/i then reject(404)
+request if ${url} ~= /^https?:\/\/pan\.baidu\.com\/api\/certuser\/get/i then reject(404)
+request if ${url} ~= /^https?:\/\/pan\.baidu\.com\/component\/view\/(1510|1130)\?vip/i then reject(404)
+request if ${url} ~= /^https?:\/\/ndstatic\.cdn\.bcebos\.com\/activity\/welfare\/js\/.+\.js/i then reject(404)
+request if ${url} ~= /^https?:\/\/ndstatic\.cdn\.bcebos\.com\/activity\/welfare\/index\.html/i then reject(404)
+request if ${url} ~= /^https?:\/\/staticsns\.cdn\.bcebos\.com\/amis\/.+\/banner.png/i then reject(404)
+request if ${url} ~= /^https?:\/\/issuecdn\.baidupcs\.com\/issue\/netdisk\/guanggao/i then reject(404)
+request if ${url} ~= /^https?:\/\/update\.pan\.baidu\.com\/statistics/i then reject(404)
+request if ${url} ~= /^https?:\/\/fc-video\.cdn\.bcebos\.com/i then reject(404)
+request if ${url} ~= /^https?:\/\/rp\.hpplay\.cn\/logouts/i then reject(404)
+
 # > 百度翻译
 # hostname = mime.baidu.com
 request if ${url} ~= /^https?:\/\/mime\.baidu\.com\/v\d\/IosStart\/getStartInfo/i then reject(404)
@@ -724,6 +795,21 @@ request if ${url} ~= /^https?:\/\/gw\.csdn\.net\/cms-app\/v\d+\/home_page\/open_
 # hostname = beta-api.crunchyroll.com
 response if ${url} ~= /^https?:\/\/beta-api\.crunchyroll\.com\/cms/i then response.body.replace(/offset_ms":\d+/, "offset_ms\":99999999999999")
 
+# > 菜鸟裹裹
+# hostname = cn-acs.m.cainiao.com
+# 首页 好物推荐,商品推广,底部标签页,快递详情页,问卷调查,主页图标
+request if ${url} ~= /^https?:\/\/cn-acs\.m\.cainiao\.com\/gw\/mtop\.cainiao\.adkeyword\.get\.cn/i then reject_dict(200)
+request if ${url} ~= /^https?:\/\/cn-acs\.m\.cainiao\.com\/gw\/mtop\.cainiao\.cncommunity\.my\.station\.query\.cn/i then reject_dict(200)
+request if ${url} ~= /^https?:\/\/cn-acs\.m\.cainiao\.com\/gw\/mtop\.cainiao\.guoguo\.nbnetflow\.ads\.(batch\.show\.v2|index)\.cn/i then reject_dict(200)
+request if ${url} ~= /^https?:\/\/cn-acs\.m\.cainiao\.com\/gw\/mtop\.cainiao\.nbopen\.miniapp\.recommend\.cpc\.cn/i then reject_dict(200)
+request if ${url} ~= /^https?:\/\/cn-acs\.m\.cainiao\.com\/gw\/mtop\.cainiao\.nbmensa\.research\.researchservice\.(acquire|event|close)\.cn/i then reject_dict(200)
+request if ${url} ~= /^https?:\/\/cn-acs\.m\.cainiao\.com\/gw\/mtop\.cainiao\.nbpresentation\.(homepage\.merge|tabbar\.marketing)\.get\.cn/i then reject_dict(200)
+# 发现页 数字角标 裹裹券
+request if ${url} ~= /^https?:\/\/cn-acs\.m\.cainiao\.com\/gw\/mtop\.com\.cainiao\.cnactivitycenter/i then reject_dict(200)
+request if ${url} ~= /^https?:\/\/cn-acs\.m\.cainiao\.com\/gw\/mtop\.com\.cainiao\.cncreditmarket\.hit\.getactivityhit\.cn/i then reject_dict(200)
+request if ${url} ~= /^https?:\/\/cn-acs\.m\.cainiao\.com\/gw\/mtop\.com\.cainiao\.longquan\.place\.getpageresourcecontent\.cn/i then reject_dict(200)
+# 支付宝-菜鸟
+
 # > 超星学习通
 # hostname = learn.chaoxing.com
 request if ${url} ~= /^https?:\/\/learn\.chaoxing\.com\/apis\/service\/appConfig\?/i then reject(404)
@@ -854,6 +940,15 @@ request if ${url} ~= /^https?:\/\/img\.ddrk\.me\/cover\.png/i then reject_img(20
 request if ${url} ~= /^https?:\/\/ddrk\.me\/image\/logo_footer\.png/i then reject_img(200)
 request if ${url} ~= /^https?:\/\/ddrk\.me\/wp-content\/plugins\/advanced-floating-content-lite\/public\/images\/close\.png/i then reject_img(200)
 
+# > 豆瓣
+# hostname = api.douban.com
+# 如开启可自行添加主机名 img*.douban.com, frodo.douban.com, erebor.douban.com
+request if ${url} ~= /^https?:\/\/api\.douban\.com\/v\d\/app_ads\//i then reject_dict(200)
+request if ${url} ~= /^https?:\/\/api\.douban\.com\/b.*\/common_ads\?.*/i then reject_dict(200)
+request if ${url} ~= /^https?:\/\/img\d\.doubanio\.com\/view\/dale-online\/dale_ad\//i then reject(404)
+request if ${url} ~= /^https?:\/\/frodo\.douban\.com\/api\/v2\/movie\/banner/i then reject(404)
+request if ${url} ~= /^https?:\/\/erebor\.douban\.com\/count\/\?ad=/i then reject(404)
+
 # > 斗鱼直播
 # hostname = daoyu.sdo.com, rtbapi.douyucdn.cn, staticlive.douyucdn.cn, capi.douyucdn.cn, douyucdn.cn
 request if ${url} ~= /^https?:\/\/daoyu\.sdo\.com\/api\/userCommon\/getAppStartAd/i then reject(404)
@@ -929,6 +1024,18 @@ request if ${url} ~= /^https?:\/\/(gw|img)\.alicdn\.com\/imgextra\/.+\/[\w!]+\d+
 # > 动画疯
 # hostname = api.gamer.com.tw
 request if ${url} ~= /^https?:\/\/api\.gamer\.com\.tw\/mobile_app\/anime\/v\d\/anime_get_question\.php/i then reject_dict(200)
+
+# > 滴滴青桔
+# hostname = pt-starimg.didistatic.com, omgup*.xiaojukeji.com
+request if ${url} ~= /^https?:\/\/pt-starimg\.didistatic\.com\/static\/starimg\/node\/.*.(jpg|png|gif)/i then reject(200)
+request if ${url} ~= /^https?:\/\/omgup[0-9]{1}\.xiaojukeji\.com\/api/i then reject(200)
+
+# > 滴滴代驾
+# hostname = daijia.kuaidadi.com, as.xiaojukeji.com
+# 小程序
+# 横幅广告
+request if ${url} ~= /^https?:\/\/as\.xiaojukeji\.com\/ep\/as\/conf\?ns=daijia-front&name=/i then reject_dict(200)
+request if ${url} ~= /^https?:\/\/daijia\.kuaidadi\.com\/gateway\?api=prado\.cms\.delivery\.batch&apiVe/i then reject_dict(200)
 
 # > 嘀嗒出行
 # hostname = capis*.didapinche.com, adx-cn.anythinktech.com, www.didapinche.com
@@ -1132,6 +1239,13 @@ request if ${url} ~= /^https?:\/\/dl\.app\.gtja\.com\/dzswem\/kvController/i the
 # 开屏广告
 request if ${url} ~= /^https?:\/\/fuwu\.nhsa\.gov\.cn\/ebus\/fuwu\/api\/base\/cms\/iep\/web\/cms\/hmpgcfg\/queryAppHmpgCfgByApp/i then reject(404)
 
+# > 高德地图
+# hostname = m*.amap.com, optimus-ads.amap.com, amap-aos-info-nogw.amap.com
+request if ${url} ~= /^https?:\/\/m5\.amap\.com\/ws\/shield\/dsp\/app\/startup\/init\?/i then reject_dict(200)
+request if ${url} ~= /^https?:\/\/m5\.amap\.com\/ws\/valueadded\//i then reject(404)
+request if ${url} ~= /^https?:\/\/optimus-ads\.amap\.com\/uploadimg\/[a-zA-Z0-9]+.gif/i then reject(200)
+request if ${url} ~= /^https?:\/\/amap-aos-info-nogw\.amap\.com\/ws\/aos\/alimama\/splash_screen_rt/i then reject(404)
+
 # > Google
 # hostname = pagead2.googlesyndication.com
 # 如开启可自行添加主机名，但似乎已不可MITM
@@ -1263,6 +1377,17 @@ request if ${url} ~= /^https?:\/\/cmsfile\.wifi8\.com\/uploads\/png\//i then rej
 # hostname = res.hongyibo.com.cn
 # 开屏
 request if ${url} ~= /^https?:\/\/res\.hongyibo\.com\.cn\/os\/gs\/resapi\/activity\/mget\?_t/i then reject_dict(200)
+
+# > 虎扑
+# hostname = games.mobileapi.hupu.com, du.hupucdn.com, i*.hoopchina.com.cn, goblin.hupu.com
+request if ${url} ~= /^https?:\/\/games\.mobileapi\.hupu\.com\/.+?\/(interfaceAdMonitor|interfaceAd)\//i then reject(404)
+request if ${url} ~= /^https?:\/\/games\.mobileapi\.hupu\.com\/.+?\/(search|interfaceAdMonitor|status|hupuBbsPm)\/(hotkey|init|hupuBbsPm)\./i then reject_img(200)
+request if ${url} ~= /^https?:\/\/games\.mobileapi\.hupu\.com\/.+?\/status\/init/i then reject(404)
+request if ${url} ~= /^https?:\/\/games\.mobileapi\.hupu\.com\/\d\/(?:\d\.){2}\d\/status\/init/i then reject(404)
+request if ${url} ~= /^https?:\/\/du\.hupucdn\.com\/\w+h\d{4}/i then reject_img(200)
+request if ${url} ~= /^https?:\/\/i\d\.hoopchina\.com\.cn\/blogfile\/\/d+\/\/d+\/BbsImg\.(?<=(big.(png|jpg)))$/i then reject_img(200)
+request if ${url} ~= /^https?:\/\/goblin\.hupu\.com\/.+\/interfaceAd\/getOther/i then reject(404)
+request if ${url} ~= /^https?:\/\/i1\.hoopchina\.com\.cn\/blogfile\/.+_\d{3}x\d{4}/i then reject_img(200)
 
 # > 杭州市民
 # hostname = ads.iconntech.com, smkmp.96225.com
@@ -1518,6 +1643,11 @@ request if ${url} ~= /^https:\/\/az2-api\.ksapisrv\.com\/rest\/n\/taskCenter\/ta
 request if ${url} ~= /^https:\/\/az2-api\.ksapisrv\.com\/rest\/n\/ad\//i then reject_dict(200)
 response if ${url} ~= /^https:\/\/az4-api(-idc)?\.ksapisrv\.com\/rest\/n\/feed\/selectionFast\?/i then response.json.jq("if (.feeds | type) == \"array\" then .feeds |= map(select(.ad | not)) else . end")
 response if ${url} ~= /^https:\/\/az2-api-js\.gifshow\.com\/rest\/n\/user\/profile\/v2\?/i then response.json.delete("postRecommends")
+
+# > 酷我音乐
+# hostname = audiobookpay.kuwo.cn, mgxhtj.kuwo.cn, nmobi.kuwo.cn, searchrecterm.kuwo.cn, musicpay.kuwo.cn, vip1.kuwo.cn
+# 广告
+request if ${url} ~= /^https?:\/\/audiobookpay\.kuwo\.cn\/a\.p\?op=get_advertright_endtime/i then reject_dict(200)
 
 # > 看天下
 # hostname = open3.vistastory.com
@@ -1787,6 +1917,14 @@ request if ${url} ~= /^https?:\/\/mobile\.api\.mgtv\.com\/v2\/mobile\/checkUpdat
 # 搜索框填充词
 request if ${url} ~= /^https?:\/\/mobileso\.bz\.mgtv\.com\/spotlight\/search\/v1\?/i then reject_dict(200)
 
+# > 马蜂窝
+# hostname = mapi.mafengwo.cn
+request if ${url} ~= /^https?:\/\/mapi\.mafengwo\.cn\/(travelguide\/)?ad/i then reject(404)
+request if ${url} ~= /^https?:\/\/mapi\.mafengwo\.cn\/widget\/note\/get_widget_note/i then reject(404)
+request if ${url} ~= /^https?:\/\/mapi\.mafengwo\.cn\/system\/update\/check_update/i then reject_dict(200)
+request if ${url} ~= /^https?:\/\/mapi\.mafengwo\.cn\/system\/config\/(get|mark)_(push|alert)_config/i then reject_dict(200)
+request if ${url} ~= /^https?:\/\/mapi\.mafengwo\.cn\/system\/push\/get_local_push_config/i then reject(404)
+
 # > 马达出行
 # hostname = mada-travel.17u.cn, ebk.17u.cn
 # 开屏广告
@@ -1954,6 +2092,28 @@ request if ${url} ~= /^https?:\/\/wap\.spdb\.com\.cn\/mspmk-web-homeassist\/Open
 # hostname = image.spdbccc.com.cn
 request if ${url} ~= /^https?:\/\/image\.spdbccc\.com\.cn\/group\d\/M00\/[A-Z0-9]{2}\/[A-Z0-9]{2}\/.+(4038|0571|M511|V-008|g549|b0628|fg817|5w501|Jo341|Z4583|oo845|i4905|MY245|YU472|Y401|w428|s000)/i then reject_dict(200)
 
+# > 朴朴超市
+# hostname = j1.pupuapi.com
+# 开屏广告 感谢【树先生, 可莉】分享
+response if ${url} ~= /^https:\/\/j1\.pupuapi\.com\/client\/notification\/message_center\/unread_number/i then response.json.jq(".data = []")
+# 广告下发
+request if ${url} ~= /^http:\/\/139\.196\.12\.179:8053\/httpdns\//i then reject(404)
+request if ${url} ~= /^http:\/\/106\.55\.220\.18:8053\/httpdns\//i then reject(404)
+request if ${url} ~= /^http:\/\/54\.222\.159\.138:8053\/httpdns\//i then reject(404)
+request if ${url} ~= /^http:\/\/101\.42\.130\.147\/httpdns\/resolve\//i then reject(404)
+# 主页实惠卡横幅
+request if ${url} ~= /^https:\/\/j1\.pupuapi\.com\/client\/member_card\/index\/my/i then reject(404)
+# 搜索框页面热榜
+request if ${url} ~= /^https:\/\/j1\.pupuapi\.com\/client\/marketing\/advertisement\/search_input_ranking/i then reject_dict(200)
+# 朴朴超市订单待收货页右下角悬浮广告
+request if ${url} ~= /^https:\/\/j1\.pupuapi\.com\/client\/assets\/discount\/order/i then reject_dict(200)
+# 购物车页去换购推荐
+request if ${url} ~= /^https:\/\/j1\.pupuapi\.com\/client\/marketing\/channel\/global_redeem\/top_tip\/v2/i then reject_dict(200)
+# 各种页面的商品推荐
+request if ${url} ~= /^https:\/\/j1\.pupuapi\.com\/client\/recommendation\/hub\/interests\/products\/v2/i then reject_dict(200)
+# 个人主页会员标识
+request if ${url} ~= /^https:\/\/j1\.pupuapi\.com\/client\/member_card\/premium\/user_center/i then reject_dict(200)
+
 # > 平安好车主
 # hostname = iobs.pingan.com.cn, hcz-member.pingan.com.cn
 request if ${url} ~= /^https?:\/\/iobs\.pingan\.com\.cn\/download\/bweb-per-sf-prd\/bweb/i then reject(200)
@@ -2020,6 +2180,13 @@ request if ${url} ~= /^https?:\/\/((25[0-5]|2[0-4]\d|1\d{2}|[1-9]?\d)\.){3}(25[0
 request if ${url} ~= /^https:\/\/music\.y\.qq\.com\/maproxy\/getPbCompressAd/i then reject(404)
 
 
+# > 去哪儿
+# hostname = qde.qunar.com, homefront.qunar.com, client.qunar.com
+request if ${url} ~= /^https?:\/\/qde\.qunar\.com\/preload/i then reject(200)
+# 开屏广告
+request if ${url} ~= /^https?:\/\/homefront\.qunar\.com\/front\/splash\/ad/i then reject_dict(200)
+request if ${url} ~= /^https?:\/\/client\.qunar\.com\/pitcher-proxy\?qrt=p_splashAd/i then reject(404)
+
 # > 起点读书
 # hostname = qidian.qpic.cn, mage.if.qidian.com, magev6.if.qidian.com
 request if ${url} ~= /^https?:\/\/qidian\.qpic\.cn\/qidian_common/i then reject_img(200)
@@ -2055,6 +2222,11 @@ request if ${url} ~= /^https?:\/\/lf\-cdn\-tos\.bytescm\.com\/obj\/static\/ad/i 
 request if ${url} ~= /^https?:\/\/open\.qyer\.com\/qyer\/startpage\//i then reject(200)
 request if ${url} ~= /^https?:\/\/open\.qyer\.com\/qyer\/config\/get/i then reject(404)
 request if ${url} ~= /^https?:\/\/media\.qyer\.com\/ad\//i then reject(404)
+
+# > 汽车之家
+# hostname = adproxy.autohome.com.cn, app2.autoimg.cn
+request if ${url} ~= /^https?:\/\/adproxy\.autohome\.com\.cn\/AdvertiseService\//i then reject_img(200)
+request if ${url} ~= /^https?:\/\/app2\.autoimg\.cn\/apppdfs\//i then reject_img(200)
 
 # > 汽水音乐
 # hostname = webcast-open.douyin.com, beta-luna.douyin.com, ether-pack.pangolin-sdk-toutiao.com, api-access.pangolin-sdk-toutiao?.com, sf*-fe-tos.pglstatp-toutiao.com, lf-cdn-tos.bytescm.com
@@ -2147,6 +2319,14 @@ request if ${url} ~= /^https?:\/\/oneapph5\.dongfeng-nissan\.com\.cn\/mb-gw\/vms
 request if ${url} ~= /^https?:\/\/dyncdn\.me\/static\/\d{0,2}\/js\/expla\d{0,4}\.js$/i then reject(200)
 response if ${url} ~= /^https?:\/\/dyncdn\.me\/static\/\d{0,2}\/js\/showads\.js$/i then response.body.replace(/true/, "false")
 
+
+# > 瑞幸咖啡
+# hostname = capi.lkcoffee.com, ecapi.lkcoffee.com, m.lkcoffee.com, img0*.luckincoffeecdn.com
+response if ${url} ~= /^https?:\/\/capi\.lkcoffee\.com\/resource\/m\/sys\/app\/adposNew/i then response.body.replace(/\{.+\}/, "{\"status\":\"SUCCESS\"}")
+response if ${url} ~= /^https?:\/\/(ec|c)api\.lkcoffee\.com\/resource\/m\/eorder\/product\/popAppTagProductList/i then response.body.mock("json", "{\"status\":\"SUCCESS\"}")
+response if ${url} ~= /^https?:\/\/m\.lkcoffee\.com\/ecapi\/resource\/m\/member\/exchange\/page/i then response.body.replace(/\{.+\}/, "{\"status\":\"SUCCESS\"}")
+response if ${url} ~= /^https?:\/\/m\.lkcoffee\.com\/capi\/resource\/m\/growUp\/main/i then response.body.replace(/"popTitle":".+?"/, "\"popTitle\":\"\"")
+request if ${url} ~= /^https?:\/\/img0[1-9]{1}\.luckincoffeecdn\.com\/group\d\/M00\/[A-Z0-9]{2}\/[A-Z0-9]{2}\/[a-zA-Z0-9]{29}\.(jpg|jpeg)_\.webp/i then reject(200)
 
 # >>>>>>>>>>>>>>> ✅ S ✅ <<<<<<<<<<<<<<
 
@@ -2803,6 +2983,21 @@ request if ${url} ~= /^https?:\/\/apiwz\.midukanshu\.com\/config\/getAds$/i then
 # hostname = upload-bbs.mihoyo.com
 request if ${url} ~= /^https?:\/\/upload-bbs\.mihoyo\.com\/upload\/202[2-9]{1}\/[0-9]{2}\/[0-9]{2}\/[a-z0-9]{32}_[a-z0-9]{19}\.(jpg|png)$/i then reject(200)
 
+# > 雪球
+# hostname = api.xueqiu.com, open.xueqiu.com, stock.xueqiu.com, 39.103.79.14, 39.106.97.84, 47.95.49.75, 101.201.62.20, 101.201.62.26, 101.201.175.228, 124.250.48.3, 182.92.145.50, 182.92.251.113
+request if ${url} ~= /^https:\/\/api\.xueqiu\.com\/snowpard\/launch_strategy\/query\.json\?channel=1&height=932/i then reject_dict(200)
+request if ${url} ~= /^https:\/\/open\.xueqiu\.com\/mpaas\/config\/content\?.+home_visitor_relation_config/i then reject_dict(200)
+request if ${url} ~= /^https:\/\/api\.xueqiu\.com\/snowpard\/launch_strategy\/query\.json\?channel=1&location=0&model=6&page=4/i then reject_dict(200)
+request if ${url} ~= /^https:\/\/api\.xueqiu\.com\/snowpard\/launch_strategy\/query\.json\?channel=1&location=0&model=1&page=(4|6)/i then reject_dict(200)
+request if ${url} ~= /^https:\/\/api\.xueqiu\.com\/ucprofile\/api\/user\/batchGetUserBasicInfo\.json/i then reject_dict(200)
+request if ${url} ~= /^https:\/\/api\.xueqiu\.com\/lightsnow\/launch\/plan\/bee\/query\.json\?channel=1&ip_label=&label_json=.+new_customer=1/i then reject_dict(200)
+request if ${url} ~= /^https:\/\/api\.xueqiu\.com\/lightsnow\/optional\/banner\/query\.json/i then reject_dict(200)
+request if ${url} ~= /^https:\/\/open\.xueqiu\.com\/mpaas\/config\/content\?.+cube_detail_bottom_operation_trade_button/i then reject_dict(200)
+request if ${url} ~= /^https:\/\/api\.xueqiu\.com\/recommend-proxy\/card\/zj_card\.json\?feed_id=207/i then reject_dict(200)
+request if ${url} ~= /^https:\/\/api\.xueqiu\.com\/recommend-proxy\/card\/portfolio_tab_symbol\.json/i then reject_dict(200)
+request if ${url} ~= /^https:\/\/stock\.xueqiu\.com\/v5\/stock\/group\/recommend\/default\/list\.json/i then reject_dict(200)
+request if ${url} ~= /^https:\/\/api\.xueqiu\.com\/livestream\/structure\/live\/hotCard\.json/i then reject_dict(200)
+
 # > 下厨房
 # hostname = *.pglstatp-toutiao.com, res1.hubcloud.com.cnhostname = api.xiachufang.com
 request if ${url} ~= /^https?:\/\/api\.xiachufang\.com\/v\d\/ad\//i then reject(404)
@@ -3046,6 +3241,39 @@ request if ${url} ~= /^https?:\/\/mbd\.baidu\.com\/newspage\/api\/getmobads\?pag
 # hostname = mobileapi.xiamenair.com
 # 开屏广告
 request if ${url} ~= /^https:\/\/mobileapi\.xiamenair\.com\/mobile-starter/i then reject(404)
+
+# > 闲鱼
+# hostname = acs.m.goofish.com, g-acs.m.goofish.com
+# 搜索页多余推荐列表
+request if ${url} ~= /^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idlemtopsearch\.item\.search\.activate\/2\.0/i then reject_dict(200)
+request if ${url} ~= /^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idlemtopsearch\.search\.discover\/1\.0/i then reject_dict(200)
+# 这些宝贝超好卖
+request if ${url} ~= /^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.item\.resell\.recommendorhotcate\/1\.0/i then reject_dict(200)
+# 用闲鱼币买更便宜
+request if ${url} ~= /^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idlehome\.idle\.coin\.nextfresh\/1\.0/i then reject_dict(200)
+# 闲鱼我的页面底部商品推荐
+request if ${url} ~= /^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.item\.buy\.feeds/i then reject_dict(200)
+# 消息页感兴趣推荐
+request if ${url} ~= /^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.playboy\.recommend\/1\.0/i then reject(404)
+# 开屏广告
+request if ${url} ~= /^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idlecommerce\.splash\.ads/i then reject_dict(200)
+
+# 搜索栏填充词
+response if ${url} ~= /^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idlemtopsearch\.search\.shade\//i then response.json.jq("del(.data)")
+# 首页闲鱼币入口、底部发布球
+response if ${url} ~= /^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.user\.strategy\.list\//i then response.json.jq("del(.data)")
+# 关注的人页面圈子横幅
+response if ${url} ~= /^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.group\.myself\.banner\//i then response.json.jq(".data.bannerList = []")
+# 主页关注的人感兴趣推荐
+response if ${url} ~= /^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.playboy\.recommend\/2\.0/i then response.json.jq(".data.recommends = [] | .data.items = [] | .data.next = false")
+# 商品详情页底部推荐
+response if ${url} ~= /^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.item\.recommend\.list\//i then response.json.jq(".data.cardList = []")
+# 首页关注频道常访问的圈子
+response if ${url} ~= /^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.fun\.follow\.often\.visit/i then response.json.jq(".data.sections = []")
+# 主页关注页面圈子新横幅
+response if ${url} ~= /^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.circle\.myself\.banner\/1\.0/i then response.json.jq(".data.bannerList = []")
+# 主页关注页面圈子常访问
+response if ${url} ~= /^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.circle\.visited\/1\.0/i then response.json.jq(".data.visitedCircleList = []")
 
 # > 新浪新闻
 # hostname = edit.sinaapp.com
@@ -3454,6 +3682,41 @@ request if ${url} ~= /^https?:\/\/live\.inst-service\.htsc\.com\/live/i then rej
 request if ${url} ~= /^https?:\/\/geetest\.htsc\.com:8888\/pre_get_token/i then reject(200)
 request if ${url} ~= /^https?:\/\/119\.29\.29\.\d+\/d/i then reject(200)
 
+# > 知乎
+# hostname = api.zhihu.com, www.zhihu.com, appcloud2.zhihu.com, m-cloud.zhihu.com, zhuanlan.zhihu.com, link.zhihu.com
+# 首页 - 悬浮图标、顶部横幅、开屏广告、关注页推荐、推荐信息流、热榜信息流、热榜直播、回答底部卡片
+request if ${url} ~= /^https:\/\/api\.zhihu\.com\/commercial_api\/(?:answer\/\d+\/bottom-v2|article\/\d+\/bottom-v2|banners_v3\/app_topstory_banner|launch_v2|real_time_launch_v2)/i then reject_dict(200)
+request if ${url} ~= /^https:\/\/api\.zhihu\.com\/content-distribution-core\/bubble\/common\/settings/i then reject_dict(200)
+request if ${url} ~= /^https:\/\/api\.zhihu\.com\/(?:moments\/lastread|drama\/hot-drama-list)/i then reject_dict(200)
+request if ${url} ~= /^https:\/\/api\.zhihu\.com\/root\/window/i then reject_dict(200)
+# 会员页面 - 弹窗、悬浮动图
+request if ${url} ~= /^https:\/\/api\.zhihu\.com\/(?:bazaar\/float_window|market\/popovers_v2)/i then reject_dict(200)
+# 我的页面 - 项目列表、会员卡片
+request if ${url} ~= /^https:\/\/api\.zhihu\.com\/me\/guides/i then reject_dict(200)
+request if ${url} ~= /^https:\/\/api\.zhihu\.com\/unlimited\/go\/my_card/i then reject(404)
+# 搜索页 - 关键词、猜你想搜
+request if ${url} ~= /^https:\/\/api\.zhihu\.com\/search\/(hot_search|preset_words)/i then reject_dict(200)
+response if ${url} ~= /^https:\/\/api\.zhihu\.com\/search\/recommend_query\/v2\?/i then response.body.replace(/"recommend_queries":\{.+\}/, "\"recommend_queries\":{}")
+request if ${url} ~= /^https:\/\/www\.zhihu\.com\/api\/v4\/search\/related_queries\/(?:article|answer)\/\d+/i then reject_dict(200)
+# 回答详情页 - 评论区顶部、下一个回答
+request if ${url} ~= /^https:\/\/api\.zhihu\.com\/comment_v5\/(?:articles|answers)\/\d+\/list-headers/i then reject_dict(200)
+request if ${url} ~= /^https:\/\/api\.zhihu\.com\/prague\/related_suggestion_native\/feed\?/i then reject_dict(200)
+request if ${url} ~= /^https:\/\/api\.zhihu\.com\/v5\.1\/topics\/answer\/\d+\/relation/i then reject_dict(200)
+# 其他 - 服务器推送配置
+request if ${url} ~= /^https:\/\/api\.zhihu\.com\/ab\/api\/v1\/products\/zhihu\/platforms\/ios\/config/i then reject(404)
+request if ${url} ~= /^https:\/\/api\.zhihu\.com\/ad-style-service\/request/i then reject_dict(200)
+request if ${url} ~= /^https:\/\/appcloud2\.zhihu\.com\/v3\/resource\?group_name=mp/i then reject_dict(200)
+request if ${url} ~= /^https:\/\/link\.zhihu\.com\/\?target=(?:https?)?(?:%3A|:)?(?:\/\/|%2F%2F)?(.*)/i as urlMatch then redirect(302, "http://${urlMatch.1}")
+# 网页版去广告 //www.zhihu.com, zhuanlan.zhihu.com
+request if ${url} ~= /^https:\/\/api\.zhihu\.com\/distribute\/rhea\/qa_ad_card\/h5\/recommendation\?/i then reject_dict(200)
+request if ${url} ~= /^https:\/\/www\.zhihu\.com\/api\/v4\/hot_recommendation/i then reject(404)
+request if ${url} ~= /^https:\/\/www\.zhihu\.com\/api\/v4\/mcn\/v2\/linkcards\?/i then reject(404)
+request if ${url} ~= /^https:\/\/www\.zhihu\.com\/api\/v4\/(?:answers|questions)\/\d+\/related-readings/i then reject(404)
+request if ${url} ~= /^https:\/\/www\.zhihu\.com\/commercial_api\/banners_v3\/mobile_banner/i then reject(404)
+request if ${url} ~= /^https:\/\/zhuanlan\.zhihu\.com\/api\/articles\/\d+\/recommendation/i then reject(404)
+
+request if ${url} ~= /^https:\/\/zhstatic\.zhihu\.com\/brand-ad/i then reject(404)
+
 # > 追书神器
 # hostname = adx-cn.anythinktech.com
 request if ${url} ~= /^https?:\/\/adx-cn\.anythinktech\.com\/bid/i then reject(200)
@@ -3571,6 +3834,11 @@ request if ${url} ~= /^https?:\/\/apio\.zhengqi100\.com\/forum\/thread\/listsHom
 
 # >>>>>>>>>>>>>>> ✅ 0 ✅ <<<<<<<<<<<<<<
 # >>>>>>>>>>>>>>> ✅ 1 ✅ <<<<<<<<<<<<<<
+# > 12306
+# hostname = ad.12306.cn
+request if ${url} ~= /^https?:\/\/ad\.12306\.cn\/ad\/ser\/getAdList/i then script("https://raw.githubusercontent.com/kokoryh/Script/master/js/12306.js") with enable=${12306_enable}, tag="12306", timeout=60, requires_body=true
+
+
 # >>>>>>>>>>>>>>> ✅ 2 ✅ <<<<<<<<<<<<<<
 
 
@@ -3593,6 +3861,19 @@ response if ${url} ~= /^https?:\/\/[a-zA-Z0-9-]+(\.[a-zA-Z0-9-]+){1,3}(:\d+)?\/a
 # hostname = api.u51.com
 response if ${url} ~= /^https?:\/\/api\.u51\.com\/liabilitygateway\/api\/v\d\/homepage\/liabilityline/i then script("https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/51card.js") with enable=${51xyk_enable}, tag="51信用卡管家", timeout=60, requires_body=true
 response if ${url} ~= /^https?:\/\/api\.u51\.com\/generic-config-gateway\/api\/v\d\/guanjia\/me-tab2\/config/i then script("https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/51card.js") with enable=${51xyk_enable}, tag="51信用卡管家", timeout=60, requires_body=true
+
+# > 前程无忧 51Job
+# hostname = appapi.51job*.com, cupid.51job*.comhostname = img01.51jobcdn.com, cupid.51job*.com
+response if ${url} ~= /^https?:\/\/cupid\.51job(app)?\.com\/open\/noauth\/recommend\/job-tab-dynamic/i then script("https://raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/51job.js") with enable=${51job_enable}, tag="51job", timeout=60, requires_body=true
+
+
+
+
+
+# 推荐流信息广告
+response if ${url} ~= /^https?:\/\/cupid\.51job(app)?\.com\/open\/noauth\/recommend\/job-tab-dynamic/i then script("https://raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/51job.js") with enable=${51job_enable}, tag="去哒", timeout=60, requires_body=true
+# 我的页净化
+response if ${url} ~= /^https?:\/\/cupid\.51job(app)?\.com\/open\/my-page\//i then script("https://raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/51job.js") with enable=${51job_enable}, tag="去哒", timeout=60, requires_body=true
 
 # >>>>>>>>>>>>>>> ✅ 6 ✅ <<<<<<<<<<<<<<
 
@@ -3675,6 +3956,14 @@ response if ${url} ~= /^https:\/\/api\.boohee\.com\/meta-interface\/v1\/index\/p
 response if ${url} ~= /^https:\/\/api\.boohee\.com\/open-interface\/v1\/string\/market_page\?title=metabolism_config$/i then script("https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/bohe/bohe_ads.js") with enable=${bohejmkh_enable}, tag="薄荷健康", timeout=60, requires_body=true
 
 # >>>>>>>>>>>>>>> ✅ C ✅ <<<<<<<<<<<<<<
+# > 菜鸟裹裹
+# hostname = cn-acs.m.cainiao.com
+response if ${url} ~= /^https?:\/\/cn-acs\.m\.cainiao\.com\/gw\/mtop\.cainiao\.guoguo\.nbnetflow\.ads\.m?show\.cn/i then script("https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/cainiao/cainiao.js") with enable=${cdnngogo_enable}, tag="菜鸟裹裹", timeout=60, requires_body=true
+response if ${url} ~= /^https?:\/\/cn-acs\.m\.cainiao\.com\/gw\/mtop\.cainiao\.nbpresentation\.(pickup\.empty\.page|protocol\.homepage)\.get\.cn/i then script("https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/cainiao/cainiao.js") with enable=${cdnngogo_enable}, tag="菜鸟裹裹", timeout=60, requires_body=true
+# 消息中心
+response if ${url} ~= /^https?:\/\/cn-acs\.m\.cainiao\.com\/gw\/mtop\.nbfriend\.message\.conversation\.list\.cn/i then script("https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/cainiao/cainiao.js") with enable=${cdnngogo_enable}, tag="菜鸟裹裹", timeout=60, requires_body=true
+
+
 # >>>>>>>>>>>>>>> ✅ D ✅ <<<<<<<<<<<<<<
 # > 大众点评
 # hostname = 103.37.155.60, *.dianping.com, img.meituan.net, p.meituan.com, rms.meituan.com, www.dpfile.com, awp-assets.meituan.net, s3plus.meituan.net, p*.meituan.net, ddplus.meituan.net
@@ -3772,6 +4061,15 @@ response if ${url} ~= /^https?:\/\/api\.gotokeep\.com\/sportpage\/sport\/v\d\/my
 # hostname = open-cms-api.uc.cn, open-cms-api.quark.cn
 response if ${url} ~= /^https?:\/\/open-cms-api\.(uc|quark)\.cn\/open-cms/i then script("https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/quark.js") with enable=${kxke_enable}, tag="夸克", timeout=60, requires_body=true
 
+# > 酷我音乐
+# hostname = audiobookpay.kuwo.cn, mgxhtj.kuwo.cn, nmobi.kuwo.cn, searchrecterm.kuwo.cn, musicpay.kuwo.cn, vip1.kuwo.cn
+response if ${url} ~= /^https?:\/\/(mgxhtj|nmobi|searchrecterm)\.kuwo\.cn\/(mgxh|mobi|recterm)\.s/i then script("https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/kuwo/kuwo.js") with enable=${kuwoybyt_enable}, tag="酷我音乐", timeout=60, requires_body=true
+# 会员
+response if ${url} ~= /^https?:\/\/audiobookpay\.kuwo\.cn\/a\.p/i then script("https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/kuwo/kuwo.js") with enable=${kuwoybyt_enable}, tag="酷我音乐", timeout=60, requires_body=true
+response if ${url} ~= /^https?:\/\/musicpay\.kuwo\.cn\/music\.pay/i then script("https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/kuwo/kuwo.js") with enable=${kuwoybyt_enable}, tag="酷我音乐", timeout=60, requires_body=true
+response if ${url} ~= /^https?:\/\/vip1\.kuwo\.cn\/vip\/(enc\/user\/vip\?op=ui|v\d\/theme\?op=gd)/i then script("https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/kuwo/kuwo.js") with enable=${kuwoybyt_enable}, tag="酷我音乐", timeout=60, requires_body=true
+response if ${url} ~= /^https?:\/\/vip1\.kuwo\.cn\/vip\/v\d\/user\/vip\?op=ui/i then script("https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/kuwo/kuwo.js") with enable=${kuwoybyt_enable}, tag="酷我音乐", timeout=60, requires_body=true
+
 # > 快手联盟,优量汇,穿山甲「广告联盟」
 # hostname = api-access.pangolin-sdk-toutiao.com, mi.gdt.qq.com, open.e.kuaishou.com
 response if ${url} ~= /^https:\/\/(api-access\.pangolin-sdk-toutiao\.com\/api\/ad\/union\/sdk\/get_ads|open\.e\.kuaishou\.com\/rest\/e\/v3\/open\/univ$|mi\.gdt\.qq\.com\/gdt_mview\.fcg\?)/i then script("https://raw.githubusercontent.com/app2smile/rules/master/js/adsense.js") with enable=${glgclmmg_enable}, tag="快手联盟", timeout=60, requires_body=true
@@ -3815,6 +4113,10 @@ response if ${url} ~= /^https?:\/\/mobile-thor\.api\.mgtv\.com\/v1\/vod\/info\?/
 # 搜索框填充词
 response if ${url} ~= /^https?:\/\/mobileso\.bz\.mgtv\.com\/mobile\/recommend\/v2\?/i then script("https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/cnftp.js") with enable=${mhgotv_enable}, tag="芒果TV搜索框填充词", timeout=60, requires_body=true
 
+# > 马蜂窝
+# hostname = mapi.mafengwo.cn
+response if ${url} ~= /^https?:\/\/mapi\.mafengwo\.cn\/user\/profile\/get_(list|profile)/i then script("https://raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/mafengwo.js") with enable=${mafgwo_enable}, tag="马蜂窝", timeout=60, requires_body=true
+
 # > 脉脉
 # hostname = open.taou.com, h3.open.taou.com
 # 帖子末尾 看过此贴的用户也在看
@@ -3846,6 +4148,24 @@ response if ${url} ~= /^https?:\/\/display-sc\.miguvideo\.com\/display\/v3\/stat
 
 
 # >>>>>>>>>>>>>>> ✅ P ✅ <<<<<<<<<<<<<<
+# > 朴朴超市
+# hostname = j1.pupuapi.com
+response if ${url} ~= /^https:\/\/j1\.pupuapi\.com\/client\/search\/hot_keywords\/v3/i then script("https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/PupuSplashAds.js") with enable=${pupuicui_enable}, tag="朴朴超市", timeout=60, requires_body=true
+
+response if ${url} ~= /^https:\/\/j1\.pupuapi\.com\/client\/app_resource\/resource_preload\/list_h5_resource/i then script("https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/PupuSplashAds.js") with enable=${pupuicui_enable}, tag="朴朴超市", timeout=60, requires_body=true
+
+response if ${url} ~= /^https:\/\/j1\.pupuapi\.com\/client\/marketing\/advertisement\/v1/i then script("https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/PupuSplashAds.js") with enable=${pupuicui_enable}, tag="朴朴超市", timeout=60, requires_body=true
+
+# 搜索结果页信息流横幅广告
+response if ${url} ~= /^https:\/\/j1\.pupuapi\.com\/client\/search\/hub\/search_box\/products\/v6/i then script("https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/PupuSplashAds.js") with enable=${pupuicui_enable}, tag="朴朴超市", timeout=60, requires_body=true
+
+# 下单页实惠卡开通推荐
+response if ${url} ~= /^https:\/\/j1\.pupuapi\.com\/client\/order_settlement\/detail/i then script("https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/PupuSplashAds.js") with enable=${pupuicui_enable}, tag="朴朴超市", timeout=60, requires_body=true
+
+# 订单列表骑手反馈问题推荐
+response if ${url} ~= /^https:\/\/j1\.pupuapi\.com\/client\/order\/orders\/list\/v4/i then script("https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/PupuSplashAds.js") with enable=${pupuicui_enable}, tag="朴朴超市", timeout=60, requires_body=true
+
+
 # >>>>>>>>>>>>>>> ✅ Q ✅ <<<<<<<<<<<<<<
 # > 起点读书
 # hostname = qidian.qpic.cn, mage.if.qidian.com, magev6.if.qidian.com
@@ -3960,6 +4280,23 @@ response if ${url} ~= /^https?:\/\/mapi\.xiaotucc\.com\/(mall\/main|main_page\/i
 # hostname = mgesq.api.mgtv.com, *.hitv.com
 response if ${url} ~= /https:\/\/mgesq.api.mgtv.com\/dsl\/index.+/i then script("https://raw.githubusercontent.com/Sliverkiss/QuantumultX/main/AdBlock/xmApp/xmApp.js") with enable=${xnmh_enable}, tag="小芒APP主页广告", timeout=60, requires_body=true
 
+# > 闲鱼
+# hostname = acs.m.goofish.com, g-acs.m.goofish.com
+# 商品信息流广告
+response if ${url} ~= /^https:\/\/(g-)?acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idlehome\.home\.nextfresh\//i then script("https://raw.githubusercontent.com/ishowshu/qx/refs/heads/main/script/goofish.js") with tag="商品信息流广告", requires_body=true
+# 定位地区页面的信息流广告
+response if ${url} ~= /^https:\/\/(g-)?acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.local\.home\//i then script("https://raw.githubusercontent.com/ishowshu/qx/refs/heads/main/script/goofish.js") with tag="定位地区页面的信息流广告", requires_body=true
+# 个人主页
+response if ${url} ~= /^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.idle\.user\.page\.my\.adapter\//i then script("https://raw.githubusercontent.com/ishowshu/qx/refs/heads/main/script/goofish.js") with tag="个人主页", requires_body=true
+# 首页顶部频道菜单
+response if ${url} ~= /^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idlehome\.home\.circle\.list\/1\.0/i then script("https://raw.githubusercontent.com/ishowshu/qx/refs/heads/main/script/goofish.js") with tag="首页顶部频道菜单", requires_body=true
+# 商品详情页周边推荐
+response if ${url} ~= /^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.local\.nearby\.itemdetail\.enter\/1\.0/i then script("https://raw.githubusercontent.com/ishowshu/qx/refs/heads/main/script/goofish.js") with tag="商品详情页周边推荐", requires_body=true
+# 搜索结果信息流广告
+response if ${url} ~= /^https:\/\/g-acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idlemtopsearch\.search\//i then script("https://raw.githubusercontent.com/ishowshu/qx/refs/heads/main/script/goofish.js") with tag="搜索结果信息流广告", requires_body=true
+# 同城页横幅广告
+response if ${url} ~= /^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.local\.flow\.plat\.section/i then script("https://raw.githubusercontent.com/ishowshu/qx/refs/heads/main/script/goofish.js") with tag="同城页横幅广告", requires_body=true
+
 # > 香蕉是一种水果
 # hostname = *.pipiapps.com, *.fuliapps.com, *.xiangjiaoapps.com, *.xiangxiangapps.com
 response if ${url} ~= /^https?:\/\/.+?\.(pipi|fuli|xiang(jiao|xiang))apps\.com\/(ucp\/index|getGlobalData|(\/|)vod\/reqplay\/)/i then script("https://raw.githubusercontent.com/NobyDa/Script/master/QuantumultX/File/xjsp.js") with enable=${xljnuiyivsuvgo_enable}, tag="香蕉是一种水果", timeout=60, requires_body=true
@@ -3973,6 +4310,25 @@ response if ${url} ~= /^https?:\/\/.+?\.(pipi|fuli|xiang(jiao|xiang))apps\.com\/
 response if ${url} ~= /^https?:\/\/api\.ulife\.group\/market\/homeIconDetail\/list\/v7/i then script("https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/yx.js") with enable=${yzxiapp_enable}, tag="悠洗APP", timeout=60, requires_body=true
 
 # >>>>>>>>>>>>>>> ✅ Z ✅ <<<<<<<<<<<<<<
+# > 知乎
+# hostname = api.zhihu.com, www.zhihu.com, appcloud2.zhihu.com, m-cloud.zhihu.com, zhuanlan.zhihu.com, link.zhihu.com
+# 首页 - 悬浮图标、顶部横幅、开屏广告、关注页推荐、推荐信息流、热榜信息流、热榜直播、回答底部卡片、精简顶部标签
+response if ${url} ~= /^https:\/\/(?:api|page-info)\.zhihu\.com\/(?:answers|articles)\/v2\/\d+/i then script("https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/zhihu/zhihu.js") with enable=${vihu_enable}, tag="知乎移除首页推广", requires_body=true
+response if ${url} ~= /^https:\/\/api\.zhihu\.com\/commercial_api\/app_float_layer/i then script("https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/zhihu/zhihu.js") with enable=${vihu_enable}, tag="知乎移除首页推广", requires_body=true
+response if ${url} ~= /^https:\/\/api\.zhihu\.com\/feed\/render\/tab\/config\?/i then script("https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/zhihu/zhihu.js") with enable=${vihu_enable}, tag="知乎移除首页推广", requires_body=true
+response if ${url} ~= /^https:\/\/api\.zhihu\.com\/(?:moments_v3|topstory\/hot-lists\/total|topstory\/recommend)/i then script("https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/zhihu/zhihu.js") with enable=${vihu_enable}, tag="知乎移除首页推广", requires_body=true
+response if ${url} ~= /^https:\/\/api\.zhihu\.com\/root\/tab/i then script("https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/zhihu/zhihu.js") with enable=${vihu_enable}, tag="知乎精简顶部标签", requires_body=true
+response if ${url} ~= /^https:\/\/api\.zhihu\.com\/v2\/topstory\/hot-lists\/everyone-seeing\?/i then script("https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/zhihu/zhihu.js") with enable=${vihu_enable}, tag="知乎移除首页推广", requires_body=true
+# 会员页面 - 弹窗、悬浮动图
+response if ${url} ~= /^https:\/\/api\.zhihu\.com\/bazaar\/vip_tab\/header\?/i then script("https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/zhihu/zhihu.js") with enable=${vihu_enable}, tag="知乎移除会员页面推广", requires_body=true
+# 回答详情页 - 评论区顶部、下一个回答
+response if ${url} ~= /^https:\/\/api\.zhihu\.com\/next-(?:bff|data|render)/i then script("https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/zhihu/zhihu.js") with enable=${vihu_enable}, tag="知乎移除回答详情页推广", requires_body=true
+response if ${url} ~= /^https:\/\/api\.zhihu\.com\/questions\/\d+(?:\/answers|\/feeds|\?include=)/i then script("https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/zhihu/zhihu.js") with enable=${vihu_enable}, tag="知乎移除回答详情页推广", requires_body=true
+response if ${url} ~= /^https:\/\/www\.zhihu\.com\/api\/v4\/(?:articles|answers)\/\d+\/recommendations?\?/i then script("https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/zhihu/zhihu.js") with enable=${vihu_enable}, tag="知乎移除回答详情页推广", requires_body=true
+# 其他 - 服务器推送配置
+response if ${url} ~= /^https:\/\/appcloud2\.zhihu\.com\/v3\/config/i then script("https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/zhihu/zhihu.js") with enable=${vihu_enable}, tag="知乎拦截服务器推送配置", requires_body=true
+response if ${url} ~= /^https:\/\/m-cloud\.zhihu\.com\/api\/cloud\/config\/all\?/i then script("https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/zhihu/zhihu.js") with enable=${vihu_enable}, tag="知乎拦截服务器推送配置", requires_body=true
+
 # > 招商证券
 # hostname = marketing.cmschina.com
 # 首页和理财页面横幅广告
