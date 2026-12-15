@@ -45,7 +45,6 @@ lawson_enable = switch,true,false,tag=罗森点点-脚本开关
 bilimanhua_enable = switch,true,false,tag=哔哩哔哩漫画-脚本开关
 bohejmkh_enable = switch,true,false,tag=薄荷健康-脚本开关
 cdnngogo_enable = switch,true,false,tag=菜鸟裹裹-脚本开关
-davsdmpk_enable = switch,true,false,tag=大众点评-脚本开关
 dshxfg_enable = switch,true,false,tag=动画疯-脚本开关
 dyls_enable = switch,true,false,tag=电影猎手-脚本开关
 ddmc_enable = switch,true,false,tag=叮咚买菜-脚本开关
