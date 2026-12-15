@@ -1,5 +1,5 @@
-#!name = 知乎瑞幸懂球帝12306（AD拆分）
-#!desc = 从 AD 插件拆出：知乎我的页面/搜索提示词/热点、瑞幸咖啡、懂球帝
+#!name = 知乎瑞幸懂球帝12306掌上生活（AD拆分）
+#!desc = 从 AD 插件拆出：知乎我的页面/搜索提示词/热点、瑞幸咖啡、懂球帝、掌上生活
 #!author = fmz200 (AD) / Berlin 拆分
 
 [Argument]
@@ -23,6 +23,11 @@ request if ${url} ~= /^https?:\/\/img0[1-9]{1}\.luckincoffeecdn\.com\/group\d\/M
 # > 懂球帝
 request if ${url} ~= /^https?:\/\/ap\.dongdianqiu\.com\/plat\/v4/i then reject(404)
 
+# > 掌上生活
+request if ${url} ~= /^https?:\/\/mbasecc\.(bas|bcs)\.cmbchina\.com\/Edge\/api\/mlife\.clientface\.clientservice\.api\.advertiseService\/preCacheAdvertiseSec/i then reject_dict(200)
+request if ${url} ~= /^https?:\/\/intellicc\.bas\.cmbchina\.com\/Edge\/api\/mlife\.intelli\.render\.api\.render\/getDynamicDataSec/i then reject(404)
+request if ${url} ~= /^https?:\/\/intellicc\.bcs\.cmbchina\.com\/Edge\/api\/mlife\.intelli\.adrender\.api\.AdWork\/getAdsBySlotId/i then reject_dict(200)
+
 [Script]
 # > 知乎热点 - 热榜信息流、大家都在看
 response if ${url} ~= /^https:\/\/api\.zhihu\.com\/(?:moments_v3|topstory\/hot-lists\/total|topstory\/recommend)/i then script("https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/zhihu/zhihu.js") with enable=${vihu_enable}, tag="知乎移除首页推广", requires_body=true
@@ -32,4 +37,4 @@ response if ${url} ~= /^https:\/\/api\.zhihu\.com\/v2\/topstory\/hot-lists\/ever
 request if ${url} ~= /^https?:\/\/ad\.12306\.cn\/ad\/ser\/getAdList/i then script("https://raw.githubusercontent.com/kokoryh/Script/master/js/12306.js") with enable=${12306_enable}, tag="12306", timeout=60, requires_body=true
 
 [MITM]
-hostname = api.zhihu.com, www.zhihu.com, capi.lkcoffee.com, ecapi.lkcoffee.com, m.lkcoffee.com, img0*.luckincoffeecdn.com, ap.dongdianqiu.com, ad.12306.cn
+hostname = api.zhihu.com, www.zhihu.com, capi.lkcoffee.com, ecapi.lkcoffee.com, m.lkcoffee.com, img0*.luckincoffeecdn.com, ap.dongdianqiu.com, ad.12306.cn, mbasecc.bas.cmbchina.com, mbasecc.bcs.cmbchina.com, intellicc.bas.cmbchina.com, intellicc.bcs.cmbchina.com
