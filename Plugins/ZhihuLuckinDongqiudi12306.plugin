@@ -1,10 +1,11 @@
-#!name = 知乎瑞幸懂球帝12306掌上生活（AD拆分）
-#!desc = 从 AD 插件拆出：知乎我的页面/搜索提示词/热点、瑞幸咖啡、懂球帝、掌上生活
+#!name = 知乎瑞幸懂球帝12306掌上生活朴朴超市（AD拆分）
+#!desc = 从 AD 插件拆出：知乎我的页面/搜索提示词/热点、瑞幸咖啡、懂球帝、掌上生活、朴朴超市
 #!author = fmz200 (AD) / Berlin 拆分
 
 [Argument]
 vihu_enable = switch,true,false,tag=知乎-脚本开关
 12306_enable = switch,true,false,tag=12306-脚本开关
+pupuicui_enable = switch,true,tag=朴朴超市-脚本开关
 
 [Rewrite]
 # > 知乎我的页面 - 项目列表、会员卡片
@@ -28,6 +29,29 @@ request if ${url} ~= /^https?:\/\/mbasecc\.(bas|bcs)\.cmbchina\.com\/Edge\/api\/
 request if ${url} ~= /^https?:\/\/intellicc\.bas\.cmbchina\.com\/Edge\/api\/mlife\.intelli\.render\.api\.render\/getDynamicDataSec/i then reject(404)
 request if ${url} ~= /^https?:\/\/intellicc\.bcs\.cmbchina\.com\/Edge\/api\/mlife\.intelli\.adrender\.api\.AdWork\/getAdsBySlotId/i then reject_dict(200)
 
+# > 朴朴超市
+# hostname = j1.pupuapi.com
+# 开屏广告 感谢【树先生, 可莉】分享
+response if ${url} ~= /^https:\/\/j1\.pupuapi\.com\/client\/notification\/message_center\/unread_number/i then response.json.jq(".data = []")
+# 广告下发
+request if ${url} ~= /^http:\/\/139\.196\.12\.179:8053\/httpdns\//i then reject(404)
+request if ${url} ~= /^http:\/\/106\.55\.220\.18:8053\/httpdns\//i then reject(404)
+request if ${url} ~= /^http:\/\/54\.222\.159\.138:8053\/httpdns\//i then reject(404)
+request if ${url} ~= /^http:\/\/101\.42\.130\.147\/httpdns\/resolve\//i then reject(404)
+# 主页实惠卡横幅
+request if ${url} ~= /^https:\/\/j1\.pupuapi\.com\/client\/member_card\/index\/my/i then reject(404)
+# 搜索框页面热榜
+request if ${url} ~= /^https:\/\/j1\.pupuapi\.com\/client\/marketing\/advertisement\/search_input_ranking/i then reject_dict(200)
+# 朴朴超市订单待收货页右下角悬浮广告
+request if ${url} ~= /^https:\/\/j1\.pupuapi\.com\/client\/assets\/discount\/order/i then reject_dict(200)
+# 购物车页去换购推荐
+request if ${url} ~= /^https:\/\/j1\.pupuapi\.com\/client\/marketing\/channel\/global_redeem\/top_tip\/v2/i then reject_dict(200)
+# 各种页面的商品推荐
+request if ${url} ~= /^https:\/\/j1\.pupuapi\.com\/client\/recommendation\/hub\/interests\/products\/v2/i then reject_dict(200)
+# 个人主页会员标识
+request if ${url} ~= /^https:\/\/j1\.pupuapi\.com\/client\/member_card\/premium\/user_center/i then reject_dict(200)
+
+
 [Script]
 # > 知乎热点 - 热榜信息流、大家都在看
 response if ${url} ~= /^https:\/\/api\.zhihu\.com\/(?:moments_v3|topstory\/hot-lists\/total|topstory\/recommend)/i then script("https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/zhihu/zhihu.js") with enable=${vihu_enable}, tag="知乎移除首页推广", requires_body=true
@@ -36,5 +60,16 @@ response if ${url} ~= /^https:\/\/api\.zhihu\.com\/v2\/topstory\/hot-lists\/ever
 # > 12306
 request if ${url} ~= /^https?:\/\/ad\.12306\.cn\/ad\/ser\/getAdList/i then script("https://raw.githubusercontent.com/kokoryh/Script/master/js/12306.js") with enable=${12306_enable}, tag="12306", timeout=60, requires_body=true
 
+# > 朴朴超市脚本
+response if ${url} ~= /^https:\/\/j1\.pupuapi\.com\/client\/search\/hot_keywords\/v3/i then script("https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/PupuSplashAds.js") with enable=${pupuicui_enable}, tag="朴朴超市", timeout=60, requires_body=true
+response if ${url} ~= /^https:\/\/j1\.pupuapi\.com\/client\/app_resource\/resource_preload\/list_h5_resource/i then script("https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/PupuSplashAds.js") with enable=${pupuicui_enable}, tag="朴朴超市", timeout=60, requires_body=true
+response if ${url} ~= /^https:\/\/j1\.pupuapi\.com\/client\/marketing\/advertisement\/v1/i then script("https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/PupuSplashAds.js") with enable=${pupuicui_enable}, tag="朴朴超市", timeout=60, requires_body=true
+# 搜索结果页信息流横幅广告
+response if ${url} ~= /^https:\/\/j1\.pupuapi\.com\/client\/search\/hub\/search_box\/products\/v6/i then script("https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/PupuSplashAds.js") with enable=${pupuicui_enable}, tag="朴朴超市", timeout=60, requires_body=true
+# 下单页实惠卡开通推荐
+response if ${url} ~= /^https:\/\/j1\.pupuapi\.com\/client\/order_settlement\/detail/i then script("https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/PupuSplashAds.js") with enable=${pupuicui_enable}, tag="朴朴超市", timeout=60, requires_body=true
+# 订单列表骑手反馈问题推荐
+response if ${url} ~= /^https:\/\/j1\.pupuapi\.com\/client\/order\/orders\/list\/v4/i then script("https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/PupuSplashAds.js") with enable=${pupuicui_enable}, tag="朴朴超市", timeout=60, requires_body=true
+
 [MITM]
-hostname = api.zhihu.com, www.zhihu.com, capi.lkcoffee.com, ecapi.lkcoffee.com, m.lkcoffee.com, img0*.luckincoffeecdn.com, ap.dongdianqiu.com, ad.12306.cn, mbasecc.bas.cmbchina.com, mbasecc.bcs.cmbchina.com, intellicc.bas.cmbchina.com, intellicc.bcs.cmbchina.com
+hostname = api.zhihu.com, www.zhihu.com, capi.lkcoffee.com, ecapi.lkcoffee.com, m.lkcoffee.com, img0*.luckincoffeecdn.com, ap.dongdianqiu.com, ad.12306.cn, mbasecc.bas.cmbchina.com, mbasecc.bcs.cmbchina.com, intellicc.bas.cmbchina.com, intellicc.bcs.cmbchina.com, j1.pupuapi.com
