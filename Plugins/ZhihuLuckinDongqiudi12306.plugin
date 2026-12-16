@@ -1,5 +1,5 @@
-#!name = 知乎瑞幸懂球帝12306掌上生活朴朴超市（AD拆分）
-#!desc = 从 AD 插件拆出：知乎我的页面/搜索提示词/热点、瑞幸咖啡、懂球帝、掌上生活、朴朴超市
+#!name = 知乎瑞幸懂球帝12306掌上生活朴朴超市美团（AD拆分）
+#!desc = 从 AD 插件拆出：知乎我的页面/搜索提示词/热点、瑞幸咖啡、懂球帝、掌上生活、朴朴超市、美团
 #!author = fmz200 (AD) / Berlin 拆分
 
 [Argument]
@@ -30,7 +30,7 @@ request if ${url} ~= /^https?:\/\/intellicc\.bas\.cmbchina\.com\/Edge\/api\/mlif
 request if ${url} ~= /^https?:\/\/intellicc\.bcs\.cmbchina\.com\/Edge\/api\/mlife\.intelli\.adrender\.api\.AdWork\/getAdsBySlotId/i then reject_dict(200)
 
 # > 朴朴超市
-# hostname = j1.pupuapi.com
+# hostname = j1.pupuapi.com, wmapi.meituan.com, img.meituan.net, s3plus.meituan.net, flowplus.meituan.net
 # 开屏广告 感谢【树先生, 可莉】分享
 response if ${url} ~= /^https:\/\/j1\.pupuapi\.com\/client\/notification\/message_center\/unread_number/i then response.json.jq(".data = []")
 # 广告下发
@@ -52,6 +52,16 @@ request if ${url} ~= /^https:\/\/j1\.pupuapi\.com\/client\/recommendation\/hub\/
 request if ${url} ~= /^https:\/\/j1\.pupuapi\.com\/client\/member_card\/premium\/user_center/i then reject_dict(200)
 
 
+# > 美团 & 美团外卖
+# hostname = img.meituan.net, s3plus.meituan.net, flowplus.meituan.net
+request if ${url} ~= /^https?:\/\/wmapi\.meituan\.com\/api\/v7\/(loadInfo|openscreen|startpicture)\?/i then reject_dict(200)
+request if ${url} ~= /^https?:\/\/(s3plus|flowplus)\.meituan\.net\/v\d\/\w+\/linglong\/\w+\.(gif|jpg|mp4)/i then reject_img(200)
+request if ${url} ~= /^https?:\/\/img\.meituan\.net\/bizad\/bizad_brandCpt_\d+\.jpg/i then reject_img(200)
+request if ${url} ~= /^https?:\/\/img\.meituan\.net\/goodsawardpic\/[a-f0-9]+\.png\.webp/i then reject_img(200)
+request if ${url} ~= /^https?:\/\/s3plus\.meituan\.net\/ocean-blk-index\/index\/blk_conf_73\.json/i then reject_dict(200)
+request if ${url} ~= /^https?:\/\/s3plus\.meituan\.net\/v1\/mss_\w+\/(brandcpt-vedio|waimai-alita)\/\w+\.zip$/i then reject_dict(200)
+request if ${url} ~= /^http:\/\/59\.82\.113\.10\/amdc\/mobileDispatch\?appkey=213807&/i then reject_dict(200)
+
 [Script]
 # > 知乎热点 - 热榜信息流、大家都在看
 response if ${url} ~= /^https:\/\/api\.zhihu\.com\/(?:moments_v3|topstory\/hot-lists\/total|topstory\/recommend)/i then script("https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/zhihu/zhihu.js") with enable=${vihu_enable}, tag="知乎移除首页推广", requires_body=true
@@ -72,4 +82,4 @@ response if ${url} ~= /^https:\/\/j1\.pupuapi\.com\/client\/order_settlement\/de
 response if ${url} ~= /^https:\/\/j1\.pupuapi\.com\/client\/order\/orders\/list\/v4/i then script("https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/PupuSplashAds.js") with enable=${pupuicui_enable}, tag="朴朴超市", timeout=60, requires_body=true
 
 [MITM]
-hostname = api.zhihu.com, www.zhihu.com, capi.lkcoffee.com, ecapi.lkcoffee.com, m.lkcoffee.com, img0*.luckincoffeecdn.com, ap.dongdianqiu.com, ad.12306.cn, mbasecc.bas.cmbchina.com, mbasecc.bcs.cmbchina.com, intellicc.bas.cmbchina.com, intellicc.bcs.cmbchina.com, j1.pupuapi.com
+hostname = api.zhihu.com, www.zhihu.com, capi.lkcoffee.com, ecapi.lkcoffee.com, m.lkcoffee.com, img0*.luckincoffeecdn.com, ap.dongdianqiu.com, ad.12306.cn, mbasecc.bas.cmbchina.com, mbasecc.bcs.cmbchina.com, intellicc.bas.cmbchina.com, intellicc.bcs.cmbchina.com, j1.pupuapi.com, wmapi.meituan.com, img.meituan.net, s3plus.meituan.net, flowplus.meituan.net
