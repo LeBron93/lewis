@@ -73,6 +73,7 @@ try {
     };
     // 只在命中目标内容时才改，避免动到预订等业务响应
     const hit = /我的钱包|旅行足迹|我的发布|热搜|热榜|猜你想搜|搜索发现|猜你喜欢|旅行灵感|精选话题|社区|行程/.test(raw) || ctx.search || ctx.home || /tab|config/i.test(url);
+    try { console.log("[CtripClean] " + url.split("?")[0] + " len=" + raw.length + " hit=" + hit + " keys=" + Object.keys(obj).slice(0,8).join(",")); } catch (e) {}
     if (!hit) $done({});
     else $done({ body: JSON.stringify(clean(obj, ctx)) });
   }
