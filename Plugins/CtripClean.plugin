@@ -1,15 +1,8 @@
 #!name = ✈️ 携程精简去广告
-#!desc = 去首页信息流、搜索提示词和热榜、底栏社区/行程/AI、行程信息流；我的页面钱包及以下隐藏。开关在插件设置里逐项可关。
+#!desc = 去首页信息流、搜索提示词和热榜、底栏社区/行程/AI、行程信息流；我的页面钱包及以下隐藏。
 #!author = Berlin
 #!homepage = https://github.com/LeBron93/lewis
 #!tag = 携程,去广告,精简
-
-[Argument]
-ctrip_home = switch,true,false,tag=去首页信息流
-ctrip_search = switch,true,false,tag=去搜索提示词和热榜
-ctrip_tab = switch,true,false,tag=隐藏底栏社区/行程/AI
-ctrip_trip = switch,true,false,tag=去行程信息流
-ctrip_my = switch,true,false,tag=我的页面钱包及以下隐藏
 
 [Rewrite]
 # 开屏/广告位
@@ -17,7 +10,7 @@ request if ${url} ~= /^https?:\/\/m\.ctrip\.com\/restapi\/soa2\/13916\/(json|scj
 request if ${url} ~= /^https?:\/\/ma-adx\.ctrip\.com\/_ma\.gif/i then reject(404)
 
 [Script]
-response if ${url} ~= /^https?:\/\/m\.ctrip\.com\/restapi\/soa2\//i then script("https://raw.githubusercontent.com/LeBron93/lewis/main/Scripts/CtripClean.js?v=20261218-1316") with argument="home=${ctrip_home}&search=${ctrip_search}&tab=${ctrip_tab}&trip=${ctrip_trip}&my=${ctrip_my}", tag="携程精简", timeout=30, requires_body=true
+response if ${url} ~= /^https?:\/\/m\.ctrip\.com\/restapi\/soa2\//i then script("https://raw.githubusercontent.com/LeBron93/lewis/main/Scripts/CtripClean.js?v=20261218-1320") with tag="携程精简", timeout=30, requires_body=true
 
 [MITM]
 hostname = m.ctrip.com, ma-adx.ctrip.com
