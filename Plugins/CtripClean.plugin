@@ -7,6 +7,8 @@
 [Rule]
 # 携程主接口走 QUIC/IP 直连绕过域名，拦 QUIC 逼它回落 TCP，脚本才看得到
 PROTOCOL,QUIC,REJECT
+# 主业务走 tcpgateway 私有 TCP 协议，拦掉逼它回落 HTTP 接口
+DOMAIN-KEYWORD,tcpgateway,REJECT
 
 [Rewrite]
 # 开屏/广告位
@@ -14,7 +16,7 @@ request if ${url} ~= /^https?:\/\/m\.ctrip\.com\/restapi\/soa2\/13916\/(json|scj
 request if ${url} ~= /^https?:\/\/ma-adx\.ctrip\.com\/_ma\.gif/i then reject(404)
 
 [Script]
-response if ${url} ~= /^https?:\/\/m\.ctrip\.com\//i then script("https://raw.githubusercontent.com/LeBron93/lewis/main/Scripts/CtripClean.js?v=20261218-1327") with tag="携程精简", timeout=30, requires_body=true
+response if ${url} ~= /^https?:\/\/m\.ctrip\.com\//i then script("https://raw.githubusercontent.com/LeBron93/lewis/main/Scripts/CtripClean.js?v=20261218-1332") with tag="携程精简", timeout=30, requires_body=true
 
 [MITM]
 hostname = m.ctrip.com, ma-adx.ctrip.com
