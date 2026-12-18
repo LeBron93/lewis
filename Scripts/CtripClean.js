@@ -61,6 +61,7 @@ function clean(node, ctx) {
 
 try {
   const url = ($request && $request.url) || "";
+  try { console.log("[CtripClean] start " + url.split("?")[0]); } catch (e) {}
   const body = $response && $response.body;
   if (!body || body.length < 2) { $done({}); }
   else {
@@ -77,4 +78,4 @@ try {
     if (!hit) $done({});
     else $done({ body: JSON.stringify(clean(obj, ctx)) });
   }
-} catch (e) { $done({}); }
+} catch (e) { try { console.log("[CtripClean] error " + e); } catch (e2) {} $done({}); }
