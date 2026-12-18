@@ -1,14 +1,8 @@
 #!name = ✈️ 携程精简去广告
-#!desc = 去首页信息流、搜索提示词和热榜、底栏社区/行程/AI、行程信息流；我的页面钱包及以下隐藏。
+#!desc = 去开屏广告。首页信息流/搜索/底栏/行程/我的页面数据走 tcpgateway 私有协议，脚本看不到，精简暂不生效（2026-12-18 实测：拦 QUIC+tcpgateway+重装 App 均不回落 HTTP）。
 #!author = Berlin
 #!homepage = https://github.com/LeBron93/lewis
 #!tag = 携程,去广告,精简
-
-[Rule]
-# 携程主接口走 QUIC/IP 直连绕过域名，拦 QUIC 逼它回落 TCP，脚本才看得到
-PROTOCOL,QUIC,REJECT
-# 主业务走 tcpgateway 私有 TCP 协议，拦掉逼它回落 HTTP 接口
-DOMAIN-KEYWORD,tcpgateway,REJECT
 
 [Rewrite]
 # 开屏/广告位
@@ -16,7 +10,7 @@ request if ${url} ~= /^https?:\/\/m\.ctrip\.com\/restapi\/soa2\/13916\/(json|scj
 request if ${url} ~= /^https?:\/\/ma-adx\.ctrip\.com\/_ma\.gif/i then reject(404)
 
 [Script]
-response if ${url} ~= /^https?:\/\/m\.ctrip\.com\//i then script("https://raw.githubusercontent.com/LeBron93/lewis/main/Scripts/CtripClean.js?v=20261218-1332") with tag="携程精简", timeout=30, requires_body=true
+response if ${url} ~= /^https?:\/\/m\.ctrip\.com\//i then script("https://raw.githubusercontent.com/LeBron93/lewis/main/Scripts/CtripClean.js?v=20261218-1342") with tag="携程精简", timeout=30, requires_body=true
 
 [MITM]
 hostname = m.ctrip.com, ma-adx.ctrip.com
