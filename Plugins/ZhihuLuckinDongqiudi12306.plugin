@@ -1,9 +1,8 @@
-#!name = 知乎瑞幸懂球帝12306掌上生活朴朴超市美团猫眼闲鱼（AD拆分）
-#!desc = 从 AD 插件拆出：知乎我的页面/搜索提示词/热点、瑞幸咖啡、懂球帝、掌上生活、朴朴超市、美团、猫眼、闲鱼
+#!name = 瑞幸懂球帝12306掌上生活朴朴超市美团猫眼闲鱼（AD拆分）
+#!desc = 从 AD 插件拆出：瑞幸咖啡、懂球帝、掌上生活、朴朴超市、美团、猫眼、闲鱼
 #!author = fmz200 (AD) / Berlin 拆分
 
 [Argument]
-vihu_enable = switch,true,false,tag=知乎-脚本开关
 12306_enable = switch,true,false,tag=12306-脚本开关
 pupuicui_enable = switch,true,tag=朴朴超市-脚本开关
 
@@ -15,13 +14,6 @@ DOMAIN-KEYWORD,iyes.youku.com,REJECT
 
 
 [Rewrite]
-# > 知乎我的页面 - 项目列表、会员卡片
-request if ${url} ~= /^https:\/\/api\.zhihu\.com\/me\/guides/i then reject_dict(200)
-request if ${url} ~= /^https:\/\/api\.zhihu\.com\/unlimited\/go\/my_card/i then reject(404)
-# > 知乎搜索页 - 关键词、猜你想搜（搜索提示词）
-request if ${url} ~= /^https:\/\/api\.zhihu\.com\/search\/(hot_search|preset_words)/i then reject_dict(200)
-response if ${url} ~= /^https:\/\/api\.zhihu\.com\/search\/recommend_query\/v2\?/i then response.body.replace(/"recommend_queries":\{.+\}/, "\"recommend_queries\":{}")
-request if ${url} ~= /^https:\/\/www\.zhihu\.com\/api\/v4\/search\/related_queries\/(?:article|answer)\/\d+/i then reject_dict(200)
 # > 瑞幸咖啡
 response if ${url} ~= /^https?:\/\/capi\.lkcoffee\.com\/resource\/m\/sys\/app\/adposNew/i then response.body.replace(/\{.+\}/, "{\"status\":\"SUCCESS\"}")
 response if ${url} ~= /^https?:\/\/(ec|c)api\.lkcoffee\.com\/resource\/m\/eorder\/product\/popAppTagProductList/i then response.body.mock("json", "{\"status\":\"SUCCESS\"}")
@@ -110,9 +102,6 @@ response if ${url} ~= /^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.
 response if ${url} ~= /^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.circle\.visited\/1\.0/i then response.json.jq(".data.visitedCircleList = []")
 
 [Script]
-# > 知乎热点 - 热榜信息流、大家都在看
-response if ${url} ~= /^https:\/\/api\.zhihu\.com\/(?:moments_v3|topstory\/hot-lists\/total|topstory\/recommend)/i then script("https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/zhihu/zhihu.js") with enable=${vihu_enable}, tag="知乎移除首页推广", requires_body=true
-response if ${url} ~= /^https:\/\/api\.zhihu\.com\/v2\/topstory\/hot-lists\/everyone-seeing\?/i then script("https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/zhihu/zhihu.js") with enable=${vihu_enable}, tag="知乎移除首页推广", requires_body=true
 
 # > 12306
 request if ${url} ~= /^https?:\/\/ad\.12306\.cn\/ad\/ser\/getAdList/i then script("https://raw.githubusercontent.com/kokoryh/Script/master/js/12306.js") with enable=${12306_enable}, tag="12306", timeout=60, requires_body=true
@@ -146,4 +135,4 @@ response if ${url} ~= /^https:\/\/g-acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle
 response if ${url} ~= /^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.local\.flow\.plat\.section/i then script("https://raw.githubusercontent.com/ishowshu/qx/refs/heads/main/script/goofish.js") with tag="同城页横幅广告", requires_body=true
 
 [MITM]
-hostname = api.zhihu.com, www.zhihu.com, capi.lkcoffee.com, ecapi.lkcoffee.com, m.lkcoffee.com, img0*.luckincoffeecdn.com, ap.dongdianqiu.com, ad.12306.cn, mbasecc.bas.cmbchina.com, mbasecc.bcs.cmbchina.com, intellicc.bas.cmbchina.com, intellicc.bcs.cmbchina.com, j1.pupuapi.com, wmapi.meituan.com, img.meituan.net, s3plus.meituan.net, flowplus.meituan.net, p0.pipi.cn, acs.m.goofish.com, g-acs.m.goofish.com
+hostname = capi.lkcoffee.com, ecapi.lkcoffee.com, m.lkcoffee.com, img0*.luckincoffeecdn.com, ap.dongdianqiu.com, ad.12306.cn, mbasecc.bas.cmbchina.com, mbasecc.bcs.cmbchina.com, intellicc.bas.cmbchina.com, intellicc.bcs.cmbchina.com, j1.pupuapi.com, wmapi.meituan.com, img.meituan.net, s3plus.meituan.net, flowplus.meituan.net, p0.pipi.cn, acs.m.goofish.com, g-acs.m.goofish.com
