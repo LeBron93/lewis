@@ -1,5 +1,5 @@
-#!name = 瑞幸懂球帝12306掌上生活朴朴超市美团猫眼闲鱼（AD拆分）
-#!desc = 从 AD 插件拆出：瑞幸咖啡、懂球帝、掌上生活、朴朴超市、美团、猫眼、闲鱼
+#!name = 闲鱼瑞幸猫眼掌上生活朴朴超市12306懂球帝（AD拆分）
+#!desc = 从 AD 插件拆出：闲鱼、瑞幸咖啡、猫眼、掌上生活、朴朴超市、12306、懂球帝
 #!author = fmz200 (AD) / Berlin 拆分
 
 [Argument]
@@ -30,7 +30,7 @@ request if ${url} ~= /^https?:\/\/intellicc\.bas\.cmbchina\.com\/Edge\/api\/mlif
 request if ${url} ~= /^https?:\/\/intellicc\.bcs\.cmbchina\.com\/Edge\/api\/mlife\.intelli\.adrender\.api\.AdWork\/getAdsBySlotId/i then reject_dict(200)
 
 # > 朴朴超市
-# hostname = j1.pupuapi.com, wmapi.meituan.com, img.meituan.net, s3plus.meituan.net, flowplus.meituan.net, p0.pipi.cn
+# hostname = j1.pupuapi.com, p0.pipi.cn
 # 开屏广告 感谢【树先生, 可莉】分享
 response if ${url} ~= /^https:\/\/j1\.pupuapi\.com\/client\/notification\/message_center\/unread_number/i then response.json.jq(".data = []")
 # 广告下发
@@ -51,16 +51,6 @@ request if ${url} ~= /^https:\/\/j1\.pupuapi\.com\/client\/recommendation\/hub\/
 # 个人主页会员标识
 request if ${url} ~= /^https:\/\/j1\.pupuapi\.com\/client\/member_card\/premium\/user_center/i then reject_dict(200)
 
-
-# > 美团 & 美团外卖
-# hostname = img.meituan.net, s3plus.meituan.net, flowplus.meituan.net, p0.pipi.cn
-request if ${url} ~= /^https?:\/\/wmapi\.meituan\.com\/api\/v7\/(loadInfo|openscreen|startpicture)\?/i then reject_dict(200)
-request if ${url} ~= /^https?:\/\/(s3plus|flowplus)\.meituan\.net\/v\d\/\w+\/linglong\/\w+\.(gif|jpg|mp4)/i then reject_img(200)
-request if ${url} ~= /^https?:\/\/img\.meituan\.net\/bizad\/bizad_brandCpt_\d+\.jpg/i then reject_img(200)
-request if ${url} ~= /^https?:\/\/img\.meituan\.net\/goodsawardpic\/[a-f0-9]+\.png\.webp/i then reject_img(200)
-request if ${url} ~= /^https?:\/\/s3plus\.meituan\.net\/ocean-blk-index\/index\/blk_conf_73\.json/i then reject_dict(200)
-request if ${url} ~= /^https?:\/\/s3plus\.meituan\.net\/v1\/mss_\w+\/(brandcpt-vedio|waimai-alita)\/\w+\.zip$/i then reject_dict(200)
-request if ${url} ~= /^http:\/\/59\.82\.113\.10\/amdc\/mobileDispatch\?appkey=213807&/i then reject_dict(200)
 
 # > 猫眼
 # hostname = p0.pipi.cn
@@ -136,4 +126,4 @@ response if ${url} ~= /^https:\/\/g-acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle
 response if ${url} ~= /^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.local\.flow\.plat\.section/i then script("https://raw.githubusercontent.com/ishowshu/qx/refs/heads/main/script/goofish.js") with tag="同城页横幅广告", requires_body=true
 
 [MITM]
-hostname = capi.lkcoffee.com, ecapi.lkcoffee.com, m.lkcoffee.com, img0*.luckincoffeecdn.com, ap.dongdianqiu.com, ad.12306.cn, mbasecc.bas.cmbchina.com, mbasecc.bcs.cmbchina.com, intellicc.bas.cmbchina.com, intellicc.bcs.cmbchina.com, j1.pupuapi.com, wmapi.meituan.com, img.meituan.net, s3plus.meituan.net, flowplus.meituan.net, p0.pipi.cn, acs.m.goofish.com, g-acs.m.goofish.com
+hostname = capi.lkcoffee.com, ecapi.lkcoffee.com, m.lkcoffee.com, img0*.luckincoffeecdn.com, ap.dongdianqiu.com, ad.12306.cn, mbasecc.bas.cmbchina.com, mbasecc.bcs.cmbchina.com, intellicc.bas.cmbchina.com, intellicc.bcs.cmbchina.com, j1.pupuapi.com, p0.pipi.cn, acs.m.goofish.com, g-acs.m.goofish.com
