@@ -7,6 +7,8 @@
 pupuicui_enable = switch,true,tag=朴朴超市-脚本开关
 
 [Rule]
+# > 瑞幸 - 拦 QUIC 逼 TCP，MITM 才能解密拦截
+AND,((DOMAIN-SUFFIX,lkcoffee.com),(PROTOCOL,QUIC)),REJECT
 # > 闲鱼
 # hostname = acs.m.goofish.com, g-acs.m.goofish.com
 AND,((URL-REGEX,"^http:\/\/.+\/amdc\/mobileDispatch"),(USER-AGENT,"%E9%97%B2%E9%B1%BC*")),REJECT
