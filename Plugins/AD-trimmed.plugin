@@ -1,5 +1,5 @@
-#!name=AD精简（12306/瑞幸/闲鱼/猫眼/掌上生活/朴朴超市/懂球帝）
-#!desc=在原版 AD 上删除其余 App，仅保留 12306、瑞幸、闲鱼、猫眼、掌上生活、朴朴超市、懂球帝
+#!name=AD精简（12306/闲鱼/猫眼/掌上生活/朴朴超市/懂球帝）
+#!desc=在原版 AD 上删除其余 App，仅保留 12306、闲鱼、猫眼、掌上生活、朴朴超市、懂球帝
 #!author=fmz200 (AD) / Berlin 精简
 
 [Argument]
@@ -45,14 +45,6 @@ request if ${url} ~= /^https:\/\/j1\.pupuapi\.com\/client\/marketing\/channel\/g
 request if ${url} ~= /^https:\/\/j1\.pupuapi\.com\/client\/recommendation\/hub\/interests\/products\/v2/i then reject_dict(200)
 # 个人主页会员标识
 request if ${url} ~= /^https:\/\/j1\.pupuapi\.com\/client\/member_card\/premium\/user_center/i then reject_dict(200)
-
-# > 瑞幸咖啡
-# hostname = capi.lkcoffee.com, ecapi.lkcoffee.com, m.lkcoffee.com, img0*.luckincoffeecdn.com
-response if ${url} ~= /^https?:\/\/capi\.lkcoffee\.com\/resource\/m\/sys\/app\/adposNew/i then response.body.replace(/\{.+\}/, "{\"status\":\"SUCCESS\"}")
-response if ${url} ~= /^https?:\/\/(ec|c)api\.lkcoffee\.com\/resource\/m\/eorder\/product\/popAppTagProductList/i then response.body.mock("json", "{\"status\":\"SUCCESS\"}")
-response if ${url} ~= /^https?:\/\/m\.lkcoffee\.com\/ecapi\/resource\/m\/member\/exchange\/page/i then response.body.replace(/\{.+\}/, "{\"status\":\"SUCCESS\"}")
-response if ${url} ~= /^https?:\/\/m\.lkcoffee\.com\/capi\/resource\/m\/growUp\/main/i then response.body.replace(/"popTitle":".+?"/, "\"popTitle\":\"\"")
-request if ${url} ~= /^https?:\/\/img0[1-9]{1}\.luckincoffeecdn\.com\/group\d\/M00\/[A-Z0-9]{2}\/[A-Z0-9]{2}\/[a-zA-Z0-9]{29}\.(jpg|jpeg)_\.webp/i then reject(200)
 
 # > 闲鱼
 # hostname = acs.m.goofish.com, g-acs.m.goofish.com
@@ -136,4 +128,4 @@ response if ${url} ~= /^https:\/\/g-acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle
 response if ${url} ~= /^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.local\.flow\.plat\.section/i then script("https://raw.githubusercontent.com/ishowshu/qx/refs/heads/main/script/goofish.js") with tag="同城页横幅广告", requires_body=true
 
 [MITM]
-hostname = acs.m.goofish.com, g-acs.m.goofish.com, ap.dongdianqiu.com, p0.pipi.cn, j1.pupuapi.com, capi.lkcoffee.com, ecapi.lkcoffee.com, m.lkcoffee.com, img0*.luckincoffeecdn.com, mbasecc.bas.cmbchina.com, mbasecc.bcs.cmbchina.com, intellicc.bas.cmbchina.com, intellicc.bcs.cmbchina.com, ad.12306.cn
+hostname = acs.m.goofish.com, g-acs.m.goofish.com, ap.dongdianqiu.com, p0.pipi.cn, j1.pupuapi.com, mbasecc.bas.cmbchina.com, mbasecc.bcs.cmbchina.com, intellicc.bas.cmbchina.com, intellicc.bcs.cmbchina.com, ad.12306.cn
