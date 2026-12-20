@@ -1,0 +1,27 @@
+#!name = 瑞幸精简（自写）
+#!desc = 精简首页信息流与我的界面推广：拦截开屏/轮播/商品推销流/首页模块/AI按钮/弹窗。基于 2026-12-20 抓包接口自写。
+#!author = Berlin
+#!icon = https://raw.githubusercontent.com/LeBron93/lewis/main/Icons/icons.json
+
+[Rewrite]
+# 开屏广告位
+request if ${url} ~= /^https?:\/\/capi\.lkcoffee\.com\/resource\/m\/sys\/app\/adposNew/i then reject_dict(200)
+# 首页轮播
+request if ${url} ~= /^https?:\/\/capi\.lkcoffee\.com\/resource\/m\/sys\/app\/carousel/i then reject_dict(200)
+# 首页商品推销流（年终大促/热销联名/秒杀）
+request if ${url} ~= /^https?:\/\/(ec|c)api\.lkcoffee\.com\/resource\/m\/eorder\/product\/popAppTagProductList/i then reject_dict(200)
+# 首页通用模块（信息流主体，抓包中单次约 19KB）
+request if ${url} ~= /^https?:\/\/capi\.lkcoffee\.com\/resource\/m\/sys\/common\/modules/i then reject_dict(200)
+# 首页联系人/视觉效果模块
+request if ${url} ~= /^https?:\/\/capi\.lkcoffee\.com\/resource\/m\/sys\/homePage\/contactor\/modules/i then reject_dict(200)
+request if ${url} ~= /^https?:\/\/capi\.lkcoffee\.com\/resource\/m\/sys\/visual\/effect\/modules/i then reject_dict(200)
+# AI 按钮
+request if ${url} ~= /^https?:\/\/capi\.lkcoffee\.com\/resource\/m\/aigc\/showAIButton/i then reject_dict(200)
+# 营销弹窗
+request if ${url} ~= /^https?:\/\/mkt\.lkcoffee\.com\/webdialog/i then reject(200)
+# 礼品卡推广页 / 成长入口推广
+request if ${url} ~= /^https?:\/\/capi\.lkcoffee\.com\/resource\/m\/promotion\/giftCard\/topPage/i then reject_dict(200)
+request if ${url} ~= /^https?:\/\/capi\.lkcoffee\.com\/resource\/m\/growUp\/growUpEnter/i then reject_dict(200)
+
+[MITM]
+hostname = capi.lkcoffee.com, ecapi.lkcoffee.com, mkt.lkcoffee.com
