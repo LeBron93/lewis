@@ -1,5 +1,5 @@
-#!name=AD精简（12306/瑞幸/闲鱼/猫眼/掌上生活/朴朴超市/懂球帝）
-#!desc=在原版 AD 上删除其余 App，仅保留 12306、瑞幸、闲鱼、猫眼、掌上生活、朴朴超市、懂球帝
+#!name=AD精简（12306/瑞幸/闲鱼/掌上生活/朴朴超市/懂球帝）
+#!desc=在原版 AD 上删除其余 App，仅保留 12306、瑞幸、闲鱼、掌上生活、朴朴超市、懂球帝
 #!author=fmz200 (AD) / Berlin 精简
 
 [Argument]
@@ -18,11 +18,6 @@ DOMAIN-KEYWORD,iyes.youku.com,REJECT
 #^https?:\/\/ap\.dongqiudi\.com\/plat\/v reject
 request if ${url} ~= /^https?:\/\/ap\.dongdianqiu\.com\/plat\/v4/i then reject(404)
 
-# > 猫眼
-# hostname = p0.pipi.cn
-# 开屏广告
-request if ${url} ~= /^https:\/\/p0\.pipi\.cn\/adAdmin\/\w+\.jpg\?imageMogr2\/quality\//i then reject_dict(200)
-request if ${url} ~= /^https:\/\/p0\.pipi\.cn\/adAdmin\/\w+\.(jpg|png)\?imageMogr2\/thumbnail\/(860x0|!165x165|!1049x1169)/i then reject_dict(200)
 
 # > 朴朴超市
 # hostname = j1.pupuapi.com
@@ -136,4 +131,4 @@ response if ${url} ~= /^https:\/\/g-acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle
 response if ${url} ~= /^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.local\.flow\.plat\.section/i then script("https://raw.githubusercontent.com/ishowshu/qx/refs/heads/main/script/goofish.js") with tag="同城页横幅广告", requires_body=true
 
 [MITM]
-hostname = acs.m.goofish.com, g-acs.m.goofish.com, ap.dongdianqiu.com, p0.pipi.cn, j1.pupuapi.com, capi.lkcoffee.com, ecapi.lkcoffee.com, m.lkcoffee.com, img0*.luckincoffeecdn.com, mbasecc.bas.cmbchina.com, mbasecc.bcs.cmbchina.com, intellicc.bas.cmbchina.com, intellicc.bcs.cmbchina.com, ad.12306.cn
+hostname = acs.m.goofish.com, g-acs.m.goofish.com, ap.dongdianqiu.com, j1.pupuapi.com, capi.lkcoffee.com, ecapi.lkcoffee.com, m.lkcoffee.com, img0*.luckincoffeecdn.com, mbasecc.bas.cmbchina.com, mbasecc.bcs.cmbchina.com, intellicc.bas.cmbchina.com, intellicc.bcs.cmbchina.com, ad.12306.cn
