@@ -22,8 +22,7 @@ response if ${url} ~= /^https?:\/\/capi\.lkcoffee\.com\/resource\/m\/activity\/n
 # AI 按钮 / 营销弹窗
 response if ${url} ~= /^https?:\/\/capi\.lkcoffee\.com\/resource\/m\/aigc\/showAIButton/i then response.body.mock("json", "{\"status\":\"SUCCESS\"}")
 request if ${url} ~= /^https?:\/\/mkt\.lkcoffee\.com\/webdialog/i then reject(200)
-# 我的页面：板块推广 / 礼品卡 / 成长入口 / 优惠券红点
-response if ${url} ~= /^https?:\/\/capi\.lkcoffee\.com\/resource\/m\/sys\/base\/mySectionShow/i then response.body.mock("json", "{\"status\":\"SUCCESS\"}")
+# 我的页面：礼品卡 / 成长入口 / 优惠券红点
 response if ${url} ~= /^https?:\/\/capi\.lkcoffee\.com\/resource\/m\/promotion\/giftCard\/topPage/i then response.body.mock("json", "{\"status\":\"SUCCESS\"}")
 response if ${url} ~= /^https?:\/\/capi\.lkcoffee\.com\/resource\/m\/growUp\/growUpEnter/i then response.body.mock("json", "{\"status\":\"SUCCESS\"}")
 response if ${url} ~= /^https?:\/\/capi\.lkcoffee\.com\/resource\/m\/promotion\/myself\/membercouponredspot/i then response.body.mock("json", "{\"status\":\"SUCCESS\"}")
@@ -32,6 +31,12 @@ response if ${url} ~= /^https?:\/\/m\.lkcoffee\.com\/ecapi\/resource\/m\/member\
 response if ${url} ~= /^https?:\/\/m\.lkcoffee\.com\/capi\/resource\/m\/growUp\/main/i then response.body.replace(/"popTitle":".+?"/, "\"popTitle\":\"\"")
 # 开屏图片
 request if ${url} ~= /^https?:\/\/img0[1-9]{1}\.luckincoffeecdn\.com\/group\d\/M00\/[A-Z0-9]{2}\/[A-Z0-9]{2}\/[a-zA-Z0-9]{29}\.(jpg|jpeg)_\.webp/i then reject(200)
+
+# 首页顶部活动横幅/每周9.9横幅（common/modules 下发）
+response if ${url} ~= /^https?:\/\/capi\.lkcoffee\.com\/resource\/m\/sys\/common\/modules/i then response.body.mock("json", "{\"status\":\"SUCCESS\"}")
+# 我的小幸运 / 咖啡日历
+response if ${url} ~= /^https?:\/\/capi\.lkcoffee\.com\/resource\/m\/sys\/base\/myLittleLuck/i then response.body.mock("json", "{\"status\":\"SUCCESS\"}")
+response if ${url} ~= /^https?:\/\/capi\.lkcoffee\.com\/resource\/m\/growUp\/calendar(List|Detail)/i then response.body.mock("json", "{\"status\":\"SUCCESS\"}")
 
 [MITM]
 hostname = capi.lkcoffee.com, ecapi.lkcoffee.com, m.lkcoffee.com, mkt.lkcoffee.com, img0*.luckincoffeecdn.com, 119.29.29.*
