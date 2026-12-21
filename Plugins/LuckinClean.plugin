@@ -14,6 +14,11 @@ response if ${url} ~= /^https?:\/\/(ec|c)api\.lkcoffee\.com\/resource\/m\/eorder
 # 首页联系人/视觉效果模块
 response if ${url} ~= /^https?:\/\/capi\.lkcoffee\.com\/resource\/m\/sys\/homePage\/contactor\/modules/i then response.body.mock("json", "{\"status\":\"SUCCESS\"}")
 response if ${url} ~= /^https?:\/\/capi\.lkcoffee\.com\/resource\/m\/sys\/visual\/effect\/modules/i then response.body.mock("json", "{\"status\":\"SUCCESS\"}")
+# 首页分层区域/咖啡推荐/门店推荐（2026-12-21 最新请求记录）
+response if ${url} ~= /^https?:\/\/capi\.lkcoffee\.com\/resource\/core\/v2\/homepage\/homePageUseLayeredAreaControl/i then response.body.mock("json", "{\"status\":\"SUCCESS\"}")
+response if ${url} ~= /^https?:\/\/capi\.lkcoffee\.com\/resource\/core\/v2\/homepage\/homePageCoffeeList/i then response.body.mock("json", "{\"status\":\"SUCCESS\"}")
+response if ${url} ~= /^https?:\/\/capi\.lkcoffee\.com\/resource\/m\/sys\/base\/shopRecommend/i then response.body.mock("json", "{\"status\":\"SUCCESS\"}")
+response if ${url} ~= /^https?:\/\/capi\.lkcoffee\.com\/resource\/m\/activity\/newDormantUser/i then response.body.mock("json", "{\"status\":\"SUCCESS\"}")
 # AI 按钮 / 营销弹窗
 response if ${url} ~= /^https?:\/\/capi\.lkcoffee\.com\/resource\/m\/aigc\/showAIButton/i then response.body.mock("json", "{\"status\":\"SUCCESS\"}")
 request if ${url} ~= /^https?:\/\/mkt\.lkcoffee\.com\/webdialog/i then reject(200)
