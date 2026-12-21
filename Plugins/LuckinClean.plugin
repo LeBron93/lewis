@@ -1,25 +1,32 @@
-#!name = 瑞幸精简（自写）
-#!desc = 精简首页信息流与我的界面推广：拦截开屏/轮播/商品推销流/首页模块/AI按钮/弹窗。基于 2026-12-20 抓包接口自写。
+#!name = 瑞幸去广告（自写）
+#!desc = 去开屏、首页信息流推荐，精简我的页面。基于 2026-12-20 抓包接口自写，含 HTTPDNS 拦截。
 #!author = Berlin
-#!icon = https://raw.githubusercontent.com/LeBron93/lewis/main/Icons/icons.json
 
 [Rewrite]
+# HTTPDNS：不拦瑞幸会绕开 MITM 直连 IP，下面的复写就不生效
+request if ${url} ~= /^https?:\/\/119\.29\.29\.\d+\/d/i then reject(200)
 # 开屏广告位
-request if ${url} ~= /^https?:\/\/capi\.lkcoffee\.com\/resource\/m\/sys\/app\/adposNew/i then reject_dict(200)
+response if ${url} ~= /^https?:\/\/capi\.lkcoffee\.com\/resource\/m\/sys\/app\/adposNew/i then response.body.mock("json", "{\"status\":\"SUCCESS\"}")
 # 首页轮播
-request if ${url} ~= /^https?:\/\/capi\.lkcoffee\.com\/resource\/m\/sys\/app\/carousel/i then reject_dict(200)
-# 首页商品推销流（年终大促/热销联名/秒杀）
-request if ${url} ~= /^https?:\/\/(ec|c)api\.lkcoffee\.com\/resource\/m\/eorder\/product\/popAppTagProductList/i then reject_dict(200)
+response if ${url} ~= /^https?:\/\/capi\.lkcoffee\.com\/resource\/m\/sys\/app\/carousel/i then response.body.mock("json", "{\"status\":\"SUCCESS\"}")
+# 首页信息流推荐（商品推销流）
+response if ${url} ~= /^https?:\/\/(ec|c)api\.lkcoffee\.com\/resource\/m\/eorder\/product\/popAppTagProductList/i then response.body.mock("json", "{\"status\":\"SUCCESS\"}")
 # 首页联系人/视觉效果模块
-request if ${url} ~= /^https?:\/\/capi\.lkcoffee\.com\/resource\/m\/sys\/homePage\/contactor\/modules/i then reject_dict(200)
-request if ${url} ~= /^https?:\/\/capi\.lkcoffee\.com\/resource\/m\/sys\/visual\/effect\/modules/i then reject_dict(200)
-# AI 按钮
-request if ${url} ~= /^https?:\/\/capi\.lkcoffee\.com\/resource\/m\/aigc\/showAIButton/i then reject_dict(200)
-# 营销弹窗
+response if ${url} ~= /^https?:\/\/capi\.lkcoffee\.com\/resource\/m\/sys\/homePage\/contactor\/modules/i then response.body.mock("json", "{\"status\":\"SUCCESS\"}")
+response if ${url} ~= /^https?:\/\/capi\.lkcoffee\.com\/resource\/m\/sys\/visual\/effect\/modules/i then response.body.mock("json", "{\"status\":\"SUCCESS\"}")
+# AI 按钮 / 营销弹窗
+response if ${url} ~= /^https?:\/\/capi\.lkcoffee\.com\/resource\/m\/aigc\/showAIButton/i then response.body.mock("json", "{\"status\":\"SUCCESS\"}")
 request if ${url} ~= /^https?:\/\/mkt\.lkcoffee\.com\/webdialog/i then reject(200)
-# 礼品卡推广页 / 成长入口推广
-request if ${url} ~= /^https?:\/\/capi\.lkcoffee\.com\/resource\/m\/promotion\/giftCard\/topPage/i then reject_dict(200)
-request if ${url} ~= /^https?:\/\/capi\.lkcoffee\.com\/resource\/m\/growUp\/growUpEnter/i then reject_dict(200)
+# 我的页面：板块推广 / 礼品卡 / 成长入口 / 优惠券红点
+response if ${url} ~= /^https?:\/\/capi\.lkcoffee\.com\/resource\/m\/sys\/base\/mySectionShow/i then response.body.mock("json", "{\"status\":\"SUCCESS\"}")
+response if ${url} ~= /^https?:\/\/capi\.lkcoffee\.com\/resource\/m\/promotion\/giftCard\/topPage/i then response.body.mock("json", "{\"status\":\"SUCCESS\"}")
+response if ${url} ~= /^https?:\/\/capi\.lkcoffee\.com\/resource\/m\/growUp\/growUpEnter/i then response.body.mock("json", "{\"status\":\"SUCCESS\"}")
+response if ${url} ~= /^https?:\/\/capi\.lkcoffee\.com\/resource\/m\/promotion\/myself\/membercouponredspot/i then response.body.mock("json", "{\"status\":\"SUCCESS\"}")
+# 兑换页推广 / 成长弹窗标题
+response if ${url} ~= /^https?:\/\/m\.lkcoffee\.com\/ecapi\/resource\/m\/member\/exchange\/page/i then response.body.mock("json", "{\"status\":\"SUCCESS\"}")
+response if ${url} ~= /^https?:\/\/m\.lkcoffee\.com\/capi\/resource\/m\/growUp\/main/i then response.body.replace(/"popTitle":".+?"/, "\"popTitle\":\"\"")
+# 开屏图片
+request if ${url} ~= /^https?:\/\/img0[1-9]{1}\.luckincoffeecdn\.com\/group\d\/M00\/[A-Z0-9]{2}\/[A-Z0-9]{2}\/[a-zA-Z0-9]{29}\.(jpg|jpeg)_\.webp/i then reject(200)
 
 [MITM]
-hostname = capi.lkcoffee.com, ecapi.lkcoffee.com, mkt.lkcoffee.com
+hostname = capi.lkcoffee.com, ecapi.lkcoffee.com, m.lkcoffee.com, mkt.lkcoffee.com, img0*.luckincoffeecdn.com, 119.29.29.*
