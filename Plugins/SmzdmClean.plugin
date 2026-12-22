@@ -3,8 +3,8 @@
 #!author=Berlin
 
 [Rewrite]
-^https:\/\/s-api\.smzdm\.com\/sou\/search_suggestion url reject-dict
-^https:\/\/user-api\.smzdm\.com\/vip$ url response-body-json-jq 'del(.data.xinren_fuli) | .data.featured_activitys=[]'
+request if ${url} ~= /^https:\/\/s-api\.smzdm\.com\/sou\/search_suggestion/i then reject_dict(200)
+response if ${url} ~= /^https:\/\/user-api\.smzdm\.com\/vip$/i then response.json.jq("del(.data.xinren_fuli) | .data.featured_activitys = []")
 
 [MITM]
 hostname = s-api.smzdm.com, user-api.smzdm.com
