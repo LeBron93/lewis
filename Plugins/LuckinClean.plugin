@@ -1,5 +1,5 @@
-#!name = 瑞幸去广告
-#!desc = 去开屏、首页信息流推荐，精简我的页面。
+#!name = 瑞幸去广告（自写）
+#!desc = 去开屏、首页信息流推荐，精简我的页面。基于 2026-12-20 抓包接口自写，含 HTTPDNS 拦截。
 #!author = Berlin
 
 [Rewrite]
@@ -37,6 +37,9 @@ response if ${url} ~= /^https?:\/\/capi\.lkcoffee\.com\/resource\/m\/sys\/common
 # 我的小幸运 / 咖啡日历
 response if ${url} ~= /^https?:\/\/capi\.lkcoffee\.com\/resource\/m\/sys\/base\/myLittleLuck/i then response.body.mock("json", "{\"status\":\"SUCCESS\"}")
 response if ${url} ~= /^https?:\/\/capi\.lkcoffee\.com\/resource\/m\/growUp\/calendar(List|Detail)/i then response.body.mock("json", "{\"status\":\"SUCCESS\"}")
+
+# 勋章墙预览
+response if ${url} ~= /^https?:\/\/capi\.lkcoffee\.com\/resource\/m\/sys\/base\/myMedalWallPreview/i then response.body.mock("json", "{\"status\":\"SUCCESS\"}")
 
 [MITM]
 hostname = capi.lkcoffee.com, ecapi.lkcoffee.com, m.lkcoffee.com, mkt.lkcoffee.com, img0*.luckincoffeecdn.com, 119.29.29.*
