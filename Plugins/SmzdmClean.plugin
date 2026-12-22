@@ -1,6 +1,6 @@
-#!name=什么值得买净化
-#!desc=去掉搜索页热榜，净化我的页面（社区新人福利、精选活动）
-#!author=Berlin
+#!name = 什么值得买净化
+#!desc = 去掉搜索页热榜，净化我的页面（社区新人福利、精选活动）
+#!author = Berlin
 
 [Rewrite]
 request if ${url} ~= /^https:\/\/s-api\.smzdm\.com\/sou\/search_suggestion/i then reject_dict(200)
