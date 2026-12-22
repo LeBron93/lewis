@@ -44,8 +44,9 @@ response if ${url} ~= /^https?:\/\/games\.mobileapi\.hupu\.com\/.*\/search\/v2\/
 # 搜索页榜单（影视榜/游戏榜/动漫榜等）：清空全部 ratingItems（保留「大家都在搜」热词与话题榜）
 response if ${url} ~= /^https?:\/\/bbs\.mobileapi\.hupu\.com\/.*\/bbsrankapi\/bff\/v1\/rating\/list/i then response.json.jq(".data.ratingItems = [] | .data.topicItems = [] | .data = {}")
 
+# 搜索热词+话题榜（她要求去除）
+response if ${url} ~= /^https?:\/\/games\.mobileapi\.hupu\.com\/.*\/search\/v2\/hotkeylist/i then response.json.jq(".result.list = [] | .result = {}")
+
 [MITM]
 hostname = goblin.hupu.com, bbs.mobileapi.hupu.com, fairy.mobileapi.hupu.com, games.mobileapi.hupu.com, match-api.hupu.com
 
-# 搜索热词+话题榜（她要求去除）
-response if ${url} ~= /^https?:\/\/games\.mobileapi\.hupu\.com\/.*\/search\/v2\/hotkeylist/i then response.json.jq(".result.list = [] | .result = {}")
