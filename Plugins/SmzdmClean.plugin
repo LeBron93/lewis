@@ -2,6 +2,9 @@
 #!desc = 去掉搜索页热榜，净化我的页面（社区新人福利、精选活动）
 #!author = Berlin
 
+[Rule]
+DOMAIN-SUFFIX,smzdm.com,DIRECT
+
 [Rewrite]
 request if ${url} ~= /^https:\/\/s-api\.smzdm\.com\/sou\/search_suggestion/i then reject_dict(200)
 response if ${url} ~= /^https:\/\/user-api\.smzdm\.com\/vip$/i then response.json.jq("del(.data.xinren_fuli) | .data.featured_activitys = []")
