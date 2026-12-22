@@ -1,0 +1,12 @@
+#!name = 腾讯手机管家净化
+#!desc = 去开屏广告、我的页面游戏中心
+#!author = Berlin
+
+[Rule]
+DOMAIN,sdkreport.e.qq.com,REJECT
+DOMAIN,szmg.qq.com,REJECT
+URL-REGEX,^https?://webcdn\.m\.qq\.com/(gamecenterH5|capture/game_gift)/,REJECT
+URL-REGEX,^https?://mmgr\.gtimg\.com/gjsmall/capture/game_gift/,REJECT
+
+[MITM]
+hostname = webcdn.m.qq.com, mmgr.gtimg.com
