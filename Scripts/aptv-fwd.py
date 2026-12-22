@@ -13,7 +13,7 @@ def h(c):
    x=c.recv(8192)
    if not x:break
    rest+=x
-  head=re.sub(rb'(?im)^Host:.*$',b'Host: 192.168.191.2:18765',head)
+  head=re.sub(rb'(?im)^Host:.*$',b'Host: 127.0.0.1:18765',head)
   s=socket.create_connection(('192.168.191.2',18765))
   s.sendall(head+b'\r\n\r\n'+rest)
   def p(a,b):
