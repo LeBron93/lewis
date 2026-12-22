@@ -30,7 +30,7 @@ response if ${url} ~= /^https?:\/\/bbs\.mobileapi\.hupu\.com\/.*\/topics\/[0-9]+
 # 我的应用九宫格的数据源：清空游戏/达人/活动列表
 response if ${url} ~= /^https?:\/\/fairy\.mobileapi\.hupu\.com\/gallery\/getmod2/i then response.json.jq(".data.game_mod.game_list = [] | .data.mang_mod.expert_list = [] | .data.zaowu_mod.play_list = []")
 # 我的页：删除广告卡、推广九宫格、订阅容器卡片
-response if ${url} ~= /^https?:\/\/bbs\.mobileapi\.hupu\.com\/.*\/bbsallapi\/lego\/data/i then response.json.jq(".data.cards |= map(select(.code != \"advertisement\" and .code != \"multiIcon\" and .code != \"subscribe\"))")
+response if ${url} ~= /^https?:\/\/bbs\.mobileapi\.hupu\.com\/.*\/bbsallapi\/lego\/data/i then response.json.jq(".data.cards |= map(select(.code != \"advertisement\" and .code != \"multiIcon\" and .code != \"subscribe\" and ((.code // \"\") | test(\"member|vip\";\"i\") | not)))")
 # 评分插眼 / 播客订阅：删除整个字段（已实测生效）
 response if ${url} ~= /^https?:\/\/games\.mobileapi\.hupu\.com\/.*\/bplcommentapi\/bpl\/user\/score\/userspace\/score\/v2\/detail/i then response.json.jq("del(.data.subscribeModuleList)")
 # 新闻流「AI工坊」伪装帖：按来源标注与跳转特征精确过滤，保留正常新闻
