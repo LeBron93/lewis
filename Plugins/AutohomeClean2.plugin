@@ -42,8 +42,12 @@ URL-REGEX,^https?:\/\/mobile\.app\.autohome\.com\.cn\/platform\/carserver\/userc
 URL-REGEX,^https?:\/\/mobile\.app\.autohome\.com\.cn\/platform\/app-ops-product-api\/pageCard\/queryPageCardData,REJECT
 URL-REGEX,^https?:\/\/mobile\.app\.autohome\.com\.cn\/platform\/carserver\/usercenter\/drawer\/oftenused,REJECT
 
+URL-REGEX,^https?:\/\/mobile\.app\.autohome\.com\.cn\/platform\/carserver\/carcard\/mycardv8,REJECT
+URL-REGEX,^https?:\/\/mobile\.app\.autohome\.com\.cn\/platform\/carserver\/carcard\/mycardExtOperation,REJECT
+URL-REGEX,^https?:\/\/mobile\.app\.autohome\.com\.cn\/platform\/carserver\/usercenter\/gethotactcards,REJECT
+
 [Script]
-response if ${url} ~= /^https?:\/\/news\.app\.autohome\.com\.cn\/.*\/(homenavigation|indexfunction|searchwords|newsranklistv2|brandhotrank|indexfocusimgs|rcmfocusimgs)/i then script("https://raw.githubusercontent.com/LeBron93/lewis/main/Scripts/AutohomeClean.js?v=20261223-1550", {${tab_mall},${tab_recommend},${tab_newcar},${tab_original},${tab_hot},${tab_video},${tab_chejiahao},${tab_wanche},${tab_follow},${tab_newenergy},${tab_live},${tab_chengdu},${fn_sales},${fn_newcar},${fn_used},${fn_filter},${fn_compare},${fn_sale},${fn_sell},${fn_brand},${fn_oil},${fn_launch},${fn_price},${fn_koubei},${fn_moto},${fn_club},${fn_all}}) with tag="汽车之家首页", timeout=60, requires_body=true
+response if ${url} ~= /^https?:\/\/news\.app\.autohome\.com\.cn\/.*\/(homenavigation|indexfunction|searchwords|newsranklistv2|brandhotrank|indexfocusimgs|rcmfocusimgs)/i then script("https://raw.githubusercontent.com/LeBron93/lewis/main/Scripts/AutohomeClean.js?v=20261223-1555", {${tab_mall},${tab_recommend},${tab_newcar},${tab_original},${tab_hot},${tab_video},${tab_chejiahao},${tab_wanche},${tab_follow},${tab_newenergy},${tab_live},${tab_chengdu},${fn_sales},${fn_newcar},${fn_used},${fn_filter},${fn_compare},${fn_sale},${fn_sell},${fn_brand},${fn_oil},${fn_launch},${fn_price},${fn_koubei},${fn_moto},${fn_club},${fn_all}}) with tag="汽车之家首页", timeout=60, requires_body=true
 
 [Rewrite]
 response if ${url} ~= /^https?:\/\/news\.app\.autohome\.com\.cn\/shouye_v10\.0\.0\/news\/feed/i then response.json.jq(".result.adlist = [] | .result.insertlist = [] | .result.searchhotword = \"\"")
