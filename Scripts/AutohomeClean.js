@@ -2,7 +2,7 @@
 const url = $request.url;
 const arg = (typeof $argument === 'object' && $argument) ? $argument : {};
 let body;
-try { body = JSON.parse($response.body); } catch (e) { $done({}); }
+try { body = JSON.parse($response.body); } catch (e) { $done({}); throw e; }
 const r = body.result || {};
 
 function keepBySwitch(list, map, titleKey) {
@@ -11,7 +11,7 @@ function keepBySwitch(list, map, titleKey) {
     const t = x[titleKey] || x.title || x.name || '';
     const k = map[t];
     if (!k) return true;
-    return arg[k] !== false;
+    return !(arg[k] === false || arg[k] === 'false' || arg[k] === 0);
   });
 }
 

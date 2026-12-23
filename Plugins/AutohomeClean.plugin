@@ -37,11 +37,23 @@ DOMAIN,pcmx.autohome.com.cn,REJECT
 DOMAIN,p-vp.autohome.com.cn,REJECT
 
 [Script]
-response if ${url} ~= /^https?:\/\/news\.app\.autohome\.com\.cn\/.*\/(homenavigation|indexfunction|searchwords|newsranklistv2|brandhotrank|indexfocusimgs|rcmfocusimgs)/i then script("https://raw.githubusercontent.com/LeBron93/lewis/main/Scripts/AutohomeClean.js?v=20261223-1525", {${tab_mall},${tab_recommend},${tab_newcar},${tab_original},${tab_hot},${tab_video},${tab_chejiahao},${tab_wanche},${tab_follow},${tab_newenergy},${tab_live},${fn_sales},${fn_newcar},${fn_used},${fn_filter},${fn_compare},${fn_sale},${fn_sell},${fn_brand},${fn_oil},${fn_launch},${fn_price},${fn_koubei},${fn_moto},${fn_club},${fn_all}}) with tag="汽车之家首页", timeout=60, requires_body=true
-response if ${url} ~= /^https?:\/\/news\.app\.autohome\.com\.cn\/shouye_v10\.0\.0\/news\/feed/i then script("https://raw.githubusercontent.com/LeBron93/lewis/main/Scripts/AutohomeClean.js?v=20261223-1525") with tag="汽车之家信息流广告", timeout=60, requires_body=true
-response if ${url} ~= /^https?:\/\/sou\.api\.autohome\.com\.cn\/search\/api\/middlepage\/simple/i then script("https://raw.githubusercontent.com/LeBron93/lewis/main/Scripts/AutohomeClean.js?v=20261223-1525") with tag="汽车之家搜索页", timeout=60, requires_body=true
-response if ${url} ~= /^https?:\/\/club\.app\.autohome\.com\.cn\/.*\/club\/index\/search_words/i then script("https://raw.githubusercontent.com/LeBron93/lewis/main/Scripts/AutohomeClean.js?v=20261223-1525") with tag="汽车之家社区热词", timeout=60, requires_body=true
-response if ${url} ~= /^https?:\/\/mobile\.app\.autohome\.com\.cn\/platform\/(carserver\/(carcard\/(mycardv8|mycardExtOperation)|usercenter\/(get\/(signinData|signinPop)|getservicecards|gethotactcards)|vip\/growth\/userright\/info)|app-ops-product-api\/pageCard\/queryPageCardData)/i then script("https://raw.githubusercontent.com/LeBron93/lewis/main/Scripts/AutohomeClean.js?v=20261223-1525") with tag="汽车之家我的页", timeout=60, requires_body=true
+response if ${url} ~= /^https?:\/\/news\.app\.autohome\.com\.cn\/.*\/(homenavigation|indexfunction|searchwords|newsranklistv2|brandhotrank|indexfocusimgs|rcmfocusimgs)/i then script("https://raw.githubusercontent.com/LeBron93/lewis/main/Scripts/AutohomeClean.js?v=20261223-1530", {${tab_mall},${tab_recommend},${tab_newcar},${tab_original},${tab_hot},${tab_video},${tab_chejiahao},${tab_wanche},${tab_follow},${tab_newenergy},${tab_live},${fn_sales},${fn_newcar},${fn_used},${fn_filter},${fn_compare},${fn_sale},${fn_sell},${fn_brand},${fn_oil},${fn_launch},${fn_price},${fn_koubei},${fn_moto},${fn_club},${fn_all}}) with tag="汽车之家首页", timeout=60, requires_body=true
+
+[Rewrite]
+response if ${url} ~= /^https?:\/\/news\.app\.autohome\.com\.cn\/shouye_v10\.0\.0\/news\/feed/i then response.json.jq(".result.adlist = [] | .result.insertlist = [] | .result.searchhotword = \"\"")
+response if ${url} ~= /^https?:\/\/sou\.api\.autohome\.com\.cn\/search\/api\/middlepage\/simple/i then response.json.jq(".result.brand = [] | .result.level = [] | .result.price = [] | .result.ranklist = []")
+response if ${url} ~= /^https?:\/\/club\.app\.autohome\.com\.cn\/.*\/club\/index\/search_words/i then response.json.jq(".result.list = []")
+response if ${url} ~= /^https?:\/\/mobile\.app\.autohome\.com\.cn\/platform\/carserver\/usercenter\/get\/signinData/i then response.json.jq(".result.signinShow = 0 | .result.daysSigninShow = 0 | del(.result.daysSigninData) | del(.result.signinData)")
+response if ${url} ~= /^https?:\/\/mobile\.app\.autohome\.com\.cn\/platform\/carserver\/usercenter\/get\/signinPop/i then response.json.jq(".result.isShow = 0 | .result.isShowDaysSign = 0")
+response if ${url} ~= /^https?:\/\/mobile\.app\.autohome\.com\.cn\/platform\/carserver\/carcard\/mycardv8/i then response.json.jq(".result.nocaricons = [] | .result.nocarwelfare = null | .result.newNoCarText = \"\"")
+response if ${url} ~= /^https?:\/\/mobile\.app\.autohome\.com\.cn\/platform\/carserver\/carcard\/mycardExtOperation/i then response.json.jq(".result = {}")
+response if ${url} ~= /^https?:\/\/mobile\.app\.autohome\.com\.cn\/platform\/carserver\/usercenter\/getservicecards/i then response.json.jq(".result.icons = [] | .result.title = \"\"")
+response if ${url} ~= /^https?:\/\/mobile\.app\.autohome\.com\.cn\/platform\/carserver\/usercenter\/gethotactcards/i then response.json.jq(".result = {}")
+response if ${url} ~= /^https?:\/\/mobile\.app\.autohome\.com\.cn\/platform\/app-ops-product-api\/pageCard\/queryPageCardData/i then response.json.jq(".result.cards = []")
+response if ${url} ~= /^https?:\/\/mobile\.app\.autohome\.com\.cn\/platform\/carserver\/vip\/growth\/userright\/info/i then response.json.jq(".result = {}")
+response if ${url} ~= /^https?:\/\/news\.app\.autohome\.com\.cn\/.*\/searchwords/i then response.json.jq(".result.list = [] | .result.wordgroups = [] | .result.placeholder = \"搜你想搜的\"")
+response if ${url} ~= /^https?:\/\/news\.app\.autohome\.com\.cn\/.*\/newsranklistv2/i then response.json.jq(".result.hotranklist = []")
+response if ${url} ~= /^https?:\/\/news\.app\.autohome\.com\.cn\/.*\/(indexfocusimgs|rcmfocusimgs)/i then response.json.jq(".result.components = [] | .result.focusimglist = []")
 
 [MITM]
 hostname = news.app.autohome.com.cn, sou.api.autohome.com.cn, club.app.autohome.com.cn, mobile.app.autohome.com.cn
