@@ -1,4 +1,4 @@
-const arg=(typeof $argument==='object'&&$argument)?$argument:{};
+const arg={tab_follow:false};
 const url=$request.url;let body=$response.body;
 try{const j=JSON.parse(body);
  if(url.includes('discovery/get_header')){
