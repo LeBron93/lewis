@@ -3,17 +3,12 @@
 #!author = Berlin
 #!icon = https://raw.githubusercontent.com/LeBron93/lewis/main/Icons/mafengwo-icon.png
 
-[Argument]
-tab_follow = switch,true,tag=首页tab-关注
-tab_find = switch,true,tag=首页tab-发现
-tab_city = switch,true,tag=首页tab-成都
-
 [Rule]
 URL-REGEX,^https?:\/\/mapi\.mafengwo\.cn\/ad\/get_launch_ad_list,REJECT
 URL-REGEX,^https?:\/\/mapi\.mafengwo\.cn\/ad\/floatings\/,REJECT
 
 [Script]
-response if ${url} ~= /^https?:\/\/mapi\.mafengwo\.cn\/(discovery\/get_header|search\/search\/get_shortcut|weng_exp\/homepage\/get_weng_list)/i then script("https://raw.githubusercontent.com/LeBron93/lewis/main/Scripts/MafengwoClean5.js?v=20261223-1855", {${tab_follow}, ${tab_find}, ${tab_city}}) with tag="马蜂窝净化", timeout=60, requires_body=true
+response if ${url} ~= /^https?:\/\/mapi\.mafengwo\.cn\/(search\/search\/get_shortcut|weng_exp\/homepage\/get_weng_list)/i then script("https://raw.githubusercontent.com/LeBron93/lewis/main/Scripts/MafengwoClean5.js?v=20261223-1900") with tag="马蜂窝净化", timeout=60, requires_body=true
 
 [MITM]
 hostname = mapi.mafengwo.cn
