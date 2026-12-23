@@ -1,0 +1,10 @@
+#!name = 朴朴超市去热榜
+#!desc = 去搜索热搜热榜
+#!author = Berlin
+#!icon = https://raw.githubusercontent.com/LeBron93/lewis/main/Icons/pupu-icon.png?v=20261224-0645
+
+[Script]
+response if ${url} ~= /^https?:\/\/j1\.pupuapi\.com\/client\/search\/hot_keywords/i then script("https://raw.githubusercontent.com/LeBron93/lewis/main/Scripts/PupuHot.js?v=20261224-0800") with tag="朴朴超市去热榜", timeout=60, requires_body=true
+
+[MITM]
+hostname = j1.pupuapi.com
