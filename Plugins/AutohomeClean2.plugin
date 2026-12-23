@@ -14,6 +14,7 @@ tab_wanche = switch,true,false,tag=首页tab-玩车
 tab_follow = switch,true,false,tag=首页tab-关注
 tab_newenergy = switch,true,false,tag=首页tab-新能源
 tab_live = switch,true,false,tag=首页tab-直播
+tab_chengdu = switch,true,false,tag=首页tab-成都
 fn_sales = switch,true,false,tag=功能按钮-销量排行
 fn_newcar = switch,true,false,tag=功能按钮-选新车
 fn_used = switch,true,false,tag=功能按钮-二手车
@@ -37,7 +38,7 @@ DOMAIN,pcmx.autohome.com.cn,REJECT
 DOMAIN,p-vp.autohome.com.cn,REJECT
 
 [Script]
-response if ${url} ~= /^https?:\/\/news\.app\.autohome\.com\.cn\/.*\/(homenavigation|indexfunction|searchwords|newsranklistv2|brandhotrank|indexfocusimgs|rcmfocusimgs)/i then script("https://raw.githubusercontent.com/LeBron93/lewis/main/Scripts/AutohomeClean.js?v=20261223-1540", {${tab_mall},${tab_recommend},${tab_newcar},${tab_original},${tab_hot},${tab_video},${tab_chejiahao},${tab_wanche},${tab_follow},${tab_newenergy},${tab_live},${fn_sales},${fn_newcar},${fn_used},${fn_filter},${fn_compare},${fn_sale},${fn_sell},${fn_brand},${fn_oil},${fn_launch},${fn_price},${fn_koubei},${fn_moto},${fn_club},${fn_all}}) with tag="汽车之家首页", timeout=60, requires_body=true
+response if ${url} ~= /^https?:\/\/news\.app\.autohome\.com\.cn\/.*\/(homenavigation|indexfunction|searchwords|newsranklistv2|brandhotrank|indexfocusimgs|rcmfocusimgs)/i then script("https://raw.githubusercontent.com/LeBron93/lewis/main/Scripts/AutohomeClean.js?v=20261223-1545", {${tab_mall},${tab_recommend},${tab_newcar},${tab_original},${tab_hot},${tab_video},${tab_chejiahao},${tab_wanche},${tab_follow},${tab_newenergy},${tab_live},${tab_chengdu},${fn_sales},${fn_newcar},${fn_used},${fn_filter},${fn_compare},${fn_sale},${fn_sell},${fn_brand},${fn_oil},${fn_launch},${fn_price},${fn_koubei},${fn_moto},${fn_club},${fn_all}}) with tag="汽车之家首页", timeout=60, requires_body=true
 
 [Rewrite]
 response if ${url} ~= /^https?:\/\/news\.app\.autohome\.com\.cn\/shouye_v10\.0\.0\/news\/feed/i then response.json.jq(".result.adlist = [] | .result.insertlist = [] | .result.searchhotword = \"\"")

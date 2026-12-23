@@ -16,7 +16,7 @@ function keepBySwitch(list, map, titleKey) {
 }
 
 if (/news\/homenavigation/.test(url)) {
-  const map = {'商城':'tab_mall','推荐':'tab_recommend','新车':'tab_newcar','原创':'tab_original','热榜':'tab_hot','视频':'tab_video','车家号':'tab_chejiahao','玩车':'tab_wanche','关注':'tab_follow','新能源':'tab_newenergy','直播':'tab_live'};
+  const map = {'商城':'tab_mall','推荐':'tab_recommend','新车':'tab_newcar','原创':'tab_original','热榜':'tab_hot','视频':'tab_video','车家号':'tab_chejiahao','玩车':'tab_wanche','关注':'tab_follow','新能源':'tab_newenergy','直播':'tab_live','成都':'tab_chengdu'};
   (r.metalist || []).forEach(m => { m.list = keepBySwitch(m.list, map, 'title'); });
 } else if (/news\/indexfunction/.test(url)) {
   const map = {'销量排行':'fn_sales','选新车':'fn_newcar','二手车':'fn_used','条件选车':'fn_filter','车型对比':'fn_compare','新车特卖':'fn_sale','我要卖车':'fn_sell','品牌空间':'fn_brand','加油/洗车':'fn_oil','新车上市':'fn_launch','车辆行情':'fn_price','汽车口碑':'fn_koubei','摩托车':'fn_moto','车友会':'fn_club','全部':'fn_all'};
