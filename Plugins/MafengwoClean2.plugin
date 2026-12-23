@@ -13,7 +13,7 @@ URL-REGEX,^https?:\/\/mapi\.mafengwo\.cn\/ad\/get_launch_ad_list,REJECT
 URL-REGEX,^https?:\/\/mapi\.mafengwo\.cn\/ad\/floatings\/,REJECT
 
 [Script]
-response if ${url} ~= /^https?:\/\/mapi\.mafengwo\.cn\/(discovery\/get_header|search\/search\/get_shortcut|weng_exp\/homepage\/get_weng_list)/i then script("https://raw.githubusercontent.com/LeBron93/lewis/main/Scripts/MafengwoClean2.js?v=20261223-1840") with tag="马蜂窝净化", timeout=60, requires_body=true
+response if ${url} ~= /^https?:\/\/mapi\.mafengwo\.cn\/(discovery\/get_header|search\/search\/get_shortcut|weng_exp\/homepage\/get_weng_list)/i then script("https://raw.githubusercontent.com/LeBron93/lewis/main/Scripts/MafengwoClean3.js?v=20261223-1845") with tag="马蜂窝净化", timeout=60, requires_body=true
 
 [MITM]
 hostname = mapi.mafengwo.cn
