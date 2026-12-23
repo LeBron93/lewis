@@ -1,6 +1,6 @@
 // 汽车之家净化：去广告/热搜词/热榜/猜你想选/销量榜，我的页精简，首页 tab 与功能按钮可选
 const url = $request.url;
-const arg = (typeof $argument === 'object' && $argument) ? $argument : {};
+const arg = Object.assign({tab_mall:false,tab_hot:false,tab_chejiahao:false,tab_wanche:false,tab_follow:false,tab_live:false,tab_chengdu:false}, (typeof $argument === 'object' && $argument) ? $argument : {});
 let body;
 try { body = JSON.parse($response.body); } catch (e) { $done({}); throw e; }
 const r = body.result || {};
